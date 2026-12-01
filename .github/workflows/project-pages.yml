@@ -81,7 +81,7 @@ jobs:
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern MariosMaskBuilder-web.html --dir pages
           cp pages/MariosMaskBuilder-web.html pages/index.html
           cmp pages/MariosMaskBuilder-web.html pages/index.html
-          cp site/speedruns.html site/speedruns.js site/speedruns.json site/styles.css pages/
+          cp site/speedruns.html site/speedruns.js site/speedruns.json site/styles.css site/stable.json pages/
           # /development-docs/ is the static development reference wiki.
           cp -R site/development-docs pages/development-docs
       - name: Stage the SM64 prerelease tester page

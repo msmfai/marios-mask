@@ -197,6 +197,11 @@ def main(require_built_patcher: bool = False) -> int:
     require("WebSocket" not in patcher_script, "patcher must not open WebSockets")
     require("sendBeacon" not in patcher_script, "patcher must not transmit with sendBeacon")
     require('fetch("stable.json")' in patcher_script, "patcher may only fetch local release metadata")
+    require(
+        'const UPDATE_FEED = "https://msmfai.github.io/marios-mask/stable.json";' in patcher_script
+        and "fetch(UPDATE_FEED" in patcher_script,
+        "the update check must read only the site's release feed",
+    )
     require("fetch(" not in worker_script, "ROM worker must make no network requests")
     require('./pkg/marios_mask_builder.js' in worker_script, "worker must load the local WASM patcher")
     loader_exists = (SITE / "pkg" / "marios_mask_builder.js").is_file()
@@ -211,6 +216,11 @@ def main(require_built_patcher: bool = False) -> int:
     docs = SITE / "development-docs"
     pages_workflow = (ROOT / ".github/workflows/project-pages.yml").read_text(encoding="utf-8")
     require((docs / "index.html").is_file(), "development docs home page is missing")
+    release_workflow = (ROOT / ".github/workflows/binary-release.yml").read_text(encoding="utf-8")
+    require(
+        "site/stable.json pages/" in pages_workflow and "site/stable.json pages/" in release_workflow,
+        "both Pages deploys must publish the release feed the builders' update check reads",
+    )
     require(pages_workflow.count("site/development-docs") == 2,
             "both Pages deploys must publish the development docs")
     for page in docs.glob("*.html"):

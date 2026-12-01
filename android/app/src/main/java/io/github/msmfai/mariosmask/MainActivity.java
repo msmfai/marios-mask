@@ -19,13 +19,18 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private static final int CHOOSE_SM64 = 100;
@@ -52,6 +57,7 @@ public final class MainActivity extends Activity {
     private Button buildButton;
     private TextView statusView;
     private TextView colorValue;
+    private LinearLayout contentLayout;
     private final int[] marioColor = {24, 88, 22};
     private final SeekBar[] colorSliders = new SeekBar[3];
     // Names match the native builder's GameMode::name(); classic is the default.
@@ -76,6 +82,102 @@ public final class MainActivity extends Activity {
         }
         setContentView(createContent());
         refreshSelections();
+        checkForUpdate();
+    }
+
+    // Update check: read the site's release feed and, when it names a newer stable release, show
+    // a banner whose button opens the new APK's download. Nothing is downloaded or installed by
+    // the app itself; any failure is silent.
+    private static final String UPDATE_FEED = "https://msmfai.github.io/marios-mask/stable.json";
+
+    private void checkForUpdate() {
+        final String current;
+        try {
+            current = getPackageManager().getPackageInfo(getPackageName(), 0).versionName
+                .replace("-debug", "");
+        } catch (Exception error) {
+            return;
+        }
+        new Thread(() -> {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL(UPDATE_FEED).openConnection();
+                connection.setConnectTimeout(10000);
+                connection.setReadTimeout(10000);
+                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                try (InputStream input = connection.getInputStream()) {
+                    byte[] buffer = new byte[4096];
+                    for (int read; (read = input.read(buffer)) > 0; ) {
+                        bytes.write(buffer, 0, read);
+                    }
+                }
+                JSONObject feed = new JSONObject(bytes.toString("UTF-8"));
+                String version = feed.getString("version");
+                String url = "https://github.com/" + feed.getString("repository") + "/releases/download/"
+                    + feed.getString("tag") + "/" + feed.getJSONObject("assets").getString("android");
+                if (isNewer(version, current) && url.matches("https://github\\.com/[A-Za-z0-9_./-]+")
+                        && !url.contains("..")) {
+                    runOnUiThread(() -> showUpdate(version, url));
+                }
+            } catch (Exception ignored) {
+                // Offline or no feed: no banner.
+            } finally {
+                if (connection != null) {
+                    connection.disconnect();
+                }
+            }
+        }, "update-check").start();
+    }
+
+    static boolean isNewer(String candidate, String current) {
+        int[] newer = semver(candidate);
+        int[] older = semver(current);
+        if (newer == null || older == null) {
+            return false;
+        }
+        for (int part = 0; part < 3; part++) {
+            if (newer[part] != older[part]) {
+                return newer[part] > older[part];
+            }
+        }
+        return false;
+    }
+
+    private static int[] semver(String value) {
+        if (value == null || !value.matches("\\d+\\.\\d+\\.\\d+")) {
+            return null;
+        }
+        String[] parts = value.split("\\.");
+        try {
+            return new int[] {
+                Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2])
+            };
+        } catch (NumberFormatException error) {
+            return null;
+        }
+    }
+
+    private void showUpdate(String version, String url) {
+        if (isFinishing() || contentLayout == null) {
+            return;
+        }
+        LinearLayout banner = new LinearLayout(this);
+        banner.setOrientation(LinearLayout.VERTICAL);
+        banner.setPadding(dp(14), dp(12), dp(14), dp(12));
+        banner.setBackgroundColor(Color.rgb(255, 243, 205));
+        TextView message = text("Mario's Mask Beta " + version + " is out.", 16, Color.rgb(55, 36, 23));
+        banner.addView(message);
+        banner.addView(button("Download the new builder", view -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception error) {
+                Toast.makeText(this, url, Toast.LENGTH_LONG).show();
+            }
+        }));
+        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        layout.bottomMargin = dp(16);
+        contentLayout.addView(banner, 0, layout);
     }
 
     @Override
@@ -103,6 +205,7 @@ public final class MainActivity extends Activity {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(margin, margin, margin, margin);
+        contentLayout = content;
 
         TextView title = text("Mario's Mask Builder", 28, Color.rgb(55, 36, 23));
         title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
