@@ -214,3 +214,43 @@ buildButton.addEventListener("click", async () => {
 window.addEventListener("pagehide", () => {
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
 });
+
+// Update check: a builder saved from an older release reads the site's release feed and, when it
+// names a newer stable release, shows a banner linking that release's web builder.
+const UPDATE_FEED = "https://msmfai.github.io/marios-mask/stable.json";
+
+function isNewerVersion(candidate, current) {
+  const parse = (value) => (/^\d+\.\d+\.\d+$/.test(value) ? value.split(".").map(Number) : null);
+  const newer = parse(candidate);
+  const older = parse(current);
+  if (!newer || !older) return false;
+  for (let part = 0; part < 3; part++) {
+    if (newer[part] !== older[part]) return newer[part] > older[part];
+  }
+  return false;
+}
+
+async function checkForUpdate() {
+  try {
+    const current = await stableVersion;
+    const response = await fetch(UPDATE_FEED, { cache: "no-store" });
+    if (!response.ok) return;
+    const feed = await response.json();
+    if (!isNewerVersion(feed.version, current) || typeof feed.assets?.web !== "string") return;
+    const url = `https://github.com/${feed.repository}/releases/download/${feed.tag}/${feed.assets.web}`;
+    if (!/^https:\/\/github\.com\/[A-Za-z0-9_./-]+$/.test(url) || url.includes("..")) return;
+    const banner = document.createElement("p");
+    banner.className = "update-banner";
+    banner.setAttribute("role", "status");
+    const link = document.createElement("a");
+    link.href = url;
+    link.rel = "noopener";
+    link.textContent = "Download the new builder";
+    banner.append(`Mario's Mask Beta ${feed.version} is out. `, link);
+    document.querySelector("main")?.prepend(banner);
+  } catch {
+    // Offline or no feed: no banner.
+  }
+}
+
+checkForUpdate();
