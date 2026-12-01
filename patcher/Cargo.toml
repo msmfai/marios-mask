@@ -1,6 +1,6 @@
 [package]
 name = "marios-mask-builder"
-version = "0.5.2"
+version = "1.0.0"
 edition = "2021"
 license = "GPL-3.0-only"
 description = "Standalone three-ROM builder for Mario's Mask"
@@ -16,6 +16,8 @@ recipe-tool = []
 web = ["dep:wasm-bindgen"]
 
 [dependencies]
+# The pinned compressor the ROM build uses (MIT; patcher/vendor/crunch64/LICENSE).
+crunch64 = { path = "vendor/crunch64" }
 anyhow = "1.0"
 eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "x11"], optional = true }
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
@@ -24,6 +26,9 @@ sha1 = "0.10"
 sha2 = "0.10"
 zip = { version = "2.4", default-features = false, features = ["deflate"] }
 wasm-bindgen = { version = "=0.2.121", optional = true }
+
+[build-dependencies]
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 jni = { version = "0.21.1", optional = true }
@@ -44,3 +49,10 @@ codegen-units = 1
 opt-level = "z"
 panic = "abort"
 strip = "symbols"
+
+# patcher/build.rs packs ~85 MB of recipes; build it optimised in every profile.
+[profile.release.build-override]
+opt-level = 3
+
+[profile.dev.build-override]
+opt-level = 3

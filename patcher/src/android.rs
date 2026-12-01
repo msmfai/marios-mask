@@ -10,6 +10,7 @@ fn path_from_java(env: &mut JNIEnv<'_>, value: &JString<'_>) -> Result<String, S
         .map_err(|error| format!("Could not read an Android file path: {error}"))
 }
 
+#[allow(clippy::too_many_arguments)]
 fn build(
     env: &mut JNIEnv<'_>,
     sm64: &JString<'_>,
@@ -20,6 +21,8 @@ fn build(
     green: jint,
     blue: jint,
     mode: &JString<'_>,
+    edition: &JString<'_>,
+    fps: jint,
 ) -> Result<(), String> {
     let sm64 = path_from_java(env, sm64)?;
     let oot = path_from_java(env, oot)?;
@@ -28,6 +31,11 @@ fn build(
     let mode = path_from_java(env, mode)?;
     let game_mode =
         crate::GameMode::parse(&mode).ok_or_else(|| format!("Unknown game mode {mode:?}"))?;
+    let edition = path_from_java(env, edition)?;
+    let edition =
+        crate::Edition::parse(&edition).ok_or_else(|| format!("Unknown edition {edition:?}"))?;
+    let fps = u8::try_from(fps).map_err(|_| "Choose 20 or 30 fps.".to_owned())?;
+    let variant = crate::Variant::new(edition, fps).map_err(|error| format!("{error:#}"))?;
     let components = [red, green, blue];
     if components.iter().any(|value| !(0..=255).contains(value)) {
         return Err("Mario colour components must be between 0 and 255.".to_owned());
@@ -42,6 +50,7 @@ fn build(
         crate::BuildOptions {
             mario_palette,
             game_mode,
+            variant,
         },
         |_| {},
     )
@@ -62,9 +71,13 @@ pub extern "system" fn Java_io_github_msmfai_mariosmask_MainActivity_nativeBuild
     green: jint,
     blue: jint,
     mode: JString<'_>,
+    edition: JString<'_>,
+    fps: jint,
 ) -> jstring {
     let message = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        build(&mut env, &sm64, &oot, &mm, &output, red, green, blue, &mode)
+        build(
+            &mut env, &sm64, &oot, &mm, &output, red, green, blue, &mode, &edition, fps,
+        )
     })) {
         Ok(Ok(())) => String::new(),
         Ok(Err(error)) => error,

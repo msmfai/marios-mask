@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 
-MAX_APK_BYTES = 30 * 1024 * 1024
+MAX_APK_BYTES = 80 * 1024 * 1024
 ALLOWED_ABIS = {"arm64-v8a", "x86_64"}
 LIBRARY = "libmarios_mask_builder.so"
 FORBIDDEN_SUFFIXES = {".z64", ".v64", ".n64", ".rom", ".sav", ".sra"}

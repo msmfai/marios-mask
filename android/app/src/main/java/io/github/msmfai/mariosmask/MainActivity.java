@@ -40,7 +40,7 @@ public final class MainActivity extends Activity {
 
     private static native String nativeBuild(
             String sm64, String oot, String mm, String output,
-            int red, int green, int blue, String mode);
+            int red, int green, int blue, String mode, String edition, int fps);
 
     private final ExecutorService builder = Executors.newSingleThreadExecutor();
     private Uri sm64Uri;
@@ -56,6 +56,9 @@ public final class MainActivity extends Activity {
     private final SeekBar[] colorSliders = new SeekBar[3];
     // Names match the native builder's GameMode::name(); classic is the default.
     private String gameMode = "classic";
+    // Names match the native builder's Edition::name(); Lite at 20 fps is the default.
+    private String edition = "lite";
+    private int fps = 20;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -68,6 +71,8 @@ public final class MainActivity extends Activity {
             marioColor[1] = state.getInt("marioGreen", 88);
             marioColor[2] = state.getInt("marioBlue", 22);
             gameMode = state.getString("gameMode", "classic");
+            edition = state.getString("edition", "lite");
+            fps = state.getInt("fps", 20);
         }
         setContentView(createContent());
         refreshSelections();
@@ -83,6 +88,8 @@ public final class MainActivity extends Activity {
         state.putInt("marioGreen", marioColor[1]);
         state.putInt("marioBlue", marioColor[2]);
         state.putString("gameMode", gameMode);
+        state.putString("edition", edition);
+        state.putInt("fps", fps);
     }
 
     @Override
@@ -120,6 +127,30 @@ public final class MainActivity extends Activity {
 
         mmButton = button("Choose Majora's Mask", view -> chooseRom(CHOOSE_MM));
         content.addView(mmButton);
+        content.addView(spacer());
+
+        TextView editionTitle = text("Edition", 17, Color.DKGRAY);
+        editionTitle.setTypeface(editionTitle.getTypeface(), android.graphics.Typeface.BOLD);
+        content.addView(editionTitle);
+        RadioGroup editions = new RadioGroup(this);
+        editions.addView(choice("Lite", "Mario in Termina. Peach's Castle stays shut; no stars.",
+            edition.equals("lite"), () -> edition = "lite"));
+        editions.addView(choice("Prerelease",
+            "Termina and the whole Super Mario 64 game. Newer and less tested.",
+            edition.equals("prerelease"), () -> edition = "prerelease"));
+        content.addView(editions);
+        content.addView(spacer());
+
+        TextView rateTitle = text("Frame rate", 17, Color.DKGRAY);
+        rateTitle.setTypeface(rateTitle.getTypeface(), android.graphics.Typeface.BOLD);
+        content.addView(rateTitle);
+        RadioGroup rates = new RadioGroup(this);
+        rates.addView(choice("20 fps", "Recommended on a real N64 / console.",
+            fps == 20, () -> fps = 20));
+        rates.addView(choice("30 fps (EXPERIMENTAL)",
+            "Mario runs at native 30 fps; the Zelda world is upscaled.",
+            fps == 30, () -> fps = 30));
+        content.addView(rates);
         content.addView(spacer());
 
         TextView modeTitle = text("Game mode", 17, Color.DKGRAY);
@@ -212,6 +243,21 @@ public final class MainActivity extends Activity {
         View view = new View(this);
         view.setLayoutParams(new LinearLayout.LayoutParams(1, dp(10)));
         return view;
+    }
+
+    private RadioButton choice(String label, String summary, boolean checked, Runnable select) {
+        RadioButton option = new RadioButton(this);
+        option.setId(View.generateViewId());
+        option.setText(label + "\n" + summary);
+        option.setTextSize(15);
+        option.setPadding(0, dp(4), 0, dp(4));
+        option.setChecked(checked);
+        option.setOnCheckedChangeListener((view, isChecked) -> {
+            if (isChecked) {
+                select.run();
+            }
+        });
+        return option;
     }
 
     private RadioButton modeOption(String mode, String label, String summary) {
@@ -363,6 +409,8 @@ public final class MainActivity extends Activity {
         final int green = marioColor[1];
         final int blue = marioColor[2];
         final String mode = gameMode;
+        final String chosenEdition = edition;
+        final int chosenFps = fps;
         setBuilding(true);
         setStatus("Reading and validating all three ROMs…", false);
         builder.execute(() -> {
@@ -383,7 +431,7 @@ public final class MainActivity extends Activity {
                 String error = nativeBuild(
                         sm64.getAbsolutePath(), oot.getAbsolutePath(), mm.getAbsolutePath(),
                         output.getAbsolutePath(),
-                        red, green, blue, mode);
+                        red, green, blue, mode, chosenEdition, chosenFps);
                 if (error == null) {
                     throw new IOException("The native builder could not return a result.");
                 }

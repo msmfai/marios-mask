@@ -11,16 +11,17 @@ mod android;
 #[cfg(feature = "web")]
 mod web;
 
+pub mod derived;
 pub mod oot;
 pub mod recipe;
+pub mod recipes;
+pub mod variants;
 
 const MAX_INPUT_SIZE: usize = 128 * 1024 * 1024;
 const DMADATA_START: usize = 0x1A500;
 const SM64_SHA1: &str = "9bef1128717f958171a4afac3ed78ee2bb4e86ce";
 const MM_COMPRESSED_SHA1: &str = "d6133ace5afaa0882cf214cf88daba39e266c078";
 const MM_DECOMPRESSED_SHA1: &str = "7f5630dbc4d5d61d6276213210c4d5cdd83a47d6";
-const OUTPUT_SHA1: &str = "d576f3ed7c3c704db7acffaf62671e8b11418ff4";
-const PATCH: &[u8] = include_bytes!("../recipe/marios-mask.mmrecipe");
 const MARIO_COLOR_MAGIC: &[u8; 8] = b"DSCECOLR";
 const MARIO_COLOR_VERSION: u8 = 2;
 const MARIO_COLOR_GUARD: &[u8; 4] = &[0xA5, 0x1D, 0x5A, 0xE1];
@@ -86,10 +87,91 @@ impl GameMode {
     }
 }
 
+/// Which game: Lite (Mario in Termina, the contained and stable edition) or Prerelease (Termina
+/// and the whole Super Mario 64 game, newer and less tested).
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum Edition {
+    #[default]
+    Lite,
+    Prerelease,
+}
+
+impl Edition {
+    pub const ALL: [Edition; 2] = [Edition::Lite, Edition::Prerelease];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Edition::Lite => "lite",
+            Edition::Prerelease => "prerelease",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Edition::Lite => "Lite",
+            Edition::Prerelease => "Prerelease",
+        }
+    }
+
+    pub fn summary(self) -> &'static str {
+        match self {
+            Edition::Lite => "Mario in Termina. Peach's Castle stays shut; no stars.",
+            Edition::Prerelease => {
+                "Termina and the whole Super Mario 64 game. Newer and less tested."
+            }
+        }
+    }
+
+    pub fn parse(value: &str) -> Option<Self> {
+        Self::ALL
+            .into_iter()
+            .find(|edition| edition.name().eq_ignore_ascii_case(value))
+    }
+}
+
+/// An edition at a frame rate: one of the four ROMs a release offers.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Variant {
+    pub edition: Edition,
+    pub fps: u8,
+}
+
+impl Variant {
+    /// 20 fps is recommended on a real N64; 30 fps is experimental.
+    pub const FRAME_RATES: [u8; 2] = [20, 30];
+
+    pub fn new(edition: Edition, fps: u8) -> Result<Self> {
+        ensure!(Self::FRAME_RATES.contains(&fps), "Choose 20 or 30 fps.");
+        Ok(Self { edition, fps })
+    }
+
+    pub fn name(self) -> String {
+        format!("{}-{}", self.edition.name(), self.fps)
+    }
+
+    pub fn fps_summary(fps: u8) -> &'static str {
+        if fps == 30 {
+            "EXPERIMENTAL 30 fps: Mario runs at native 30 fps; the Zelda world is upscaled."
+        } else {
+            "20 fps: recommended on a real N64 / console."
+        }
+    }
+}
+
+impl Default for Variant {
+    fn default() -> Self {
+        Self {
+            edition: Edition::Lite,
+            fps: 20,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct BuildOptions {
     pub mario_palette: MarioPalette,
     pub game_mode: GameMode,
+    pub variant: Variant,
 }
 
 impl BuildOptions {
@@ -117,6 +199,7 @@ impl Default for BuildOptions {
         Self {
             mario_palette: Self::LINK_IS_REAL,
             game_mode: GameMode::default(),
+            variant: Variant::default(),
         }
     }
 }
@@ -239,8 +322,8 @@ where
 
     progress("Checking Ocarina of Time…");
     let oot = normalize_rom_input(oot_input).context("Could not read the Ocarina of Time ROM")?;
-    let oot_source = oot::stone_talon_source(&oot)
-        .context("Ocarina of Time must be a compatible NTSC Nintendo 64 ROM")?;
+    let oot_source = derived::oot_source(&oot)
+        .context("Ocarina of Time must be an NTSC Nintendo 64 ROM (revision 1.0, 1.1 or 1.2)")?;
 
     progress("Checking Majora's Mask…");
     let mm_input = normalize_rom_input(mm_input).context("Could not read the Majora's Mask ROM")?;
@@ -255,17 +338,29 @@ where
     };
     ensure_sha1(&mm, MM_DECOMPRESSED_SHA1, "decompressed Majora's Mask US")?;
 
-    progress("Combining all three ROMs…");
-    let (mut output, _) = recipe::apply(PATCH, &mm, &sm64, &oot, &oot_source)
-        .context("Could not apply the embedded three-ROM recipe")?;
-    ensure_sha1(&output, OUTPUT_SHA1, "Mario's Mask output")?;
+    let variant = variants::find(options.variant)?;
+    progress("Expanding Super Mario 64…");
+    let sm64_source = derived::sm64_source(&sm64, variants::WORLD_SCALE)?;
 
+    progress("Combining all three ROMs…");
+    let patch = variant.recipe()?;
+    let (mut image, _) = recipe::apply(&patch, &mm, &sm64_source, &oot, &oot_source)
+        .context("Could not apply the embedded three-ROM recipe")?;
+    ensure_sha1(&image, variant.image_sha1, "Mario's Mask image")?;
+
+    // The colour and game-option records are inside compressed segments of the cartridge, so
+    // they are written into the uncompressed image, which is then packed.
     progress("Applying Mario colours…");
-    let mut changed = apply_mario_palette(&mut output, options.mario_palette)?;
+    let mut changed = apply_mario_palette(&mut image, options.mario_palette)?;
     progress("Applying game options…");
-    changed |= apply_build_options(&mut output, options)?;
-    if changed {
-        update_x105_checksum(&mut output)?;
+    changed |= apply_build_options(&mut image, options)?;
+
+    progress("Packing the cartridge…");
+    let mut output = derived::pack(&image, &variant.plan)?;
+    update_x105_checksum(&mut output)?;
+    if !changed {
+        // Default choices pack to the exact ROM the release was tested as.
+        ensure_sha1(&output, variant.output_sha1, "Mario's Mask output")?;
     }
     Ok(output)
 }
@@ -286,12 +381,7 @@ fn find_record(output: &[u8], magic: &[u8], name: &str) -> Result<usize> {
     Ok(offset + magic.len())
 }
 
-/// True when `offset` lies inside the bytes the N64 header checksum covers.
-fn checksummed(offset: usize) -> bool {
-    (0x1000..0x101000).contains(&offset)
-}
-
-/// Writes the chosen option values. Returns whether a checksummed byte changed.
+/// Writes the chosen option values. Returns whether any byte changed.
 fn apply_build_options(output: &mut [u8], options: BuildOptions) -> Result<bool> {
     let header = find_record(output, BUILD_OPTIONS_MAGIC, "game options")?;
     let values = header + 2;
@@ -307,10 +397,10 @@ fn apply_build_options(output: &mut [u8], options: BuildOptions) -> Result<bool>
     let mode = options.game_mode.record_value();
     let changed = output[slot] != mode;
     output[slot] = mode;
-    Ok(changed && checksummed(slot))
+    Ok(changed)
 }
 
-/// Writes the chosen palette. Returns whether a checksummed byte changed.
+/// Writes the chosen palette. Returns whether any byte changed.
 fn apply_mario_palette(output: &mut [u8], palette: MarioPalette) -> Result<bool> {
     let palette_offset = find_record(output, MARIO_COLOR_MAGIC, "Mario colour")?;
     let palette_bytes: Vec<u8> = palette.into_iter().flatten().collect();
@@ -339,7 +429,7 @@ fn apply_mario_palette(output: &mut [u8], palette: MarioPalette) -> Result<bool>
         output[palette_offset..palette_offset + 3].copy_from_slice(&palette[1]);
         changed
     };
-    Ok(changed && checksummed(palette_offset))
+    Ok(changed)
 }
 
 fn write_atomic(path: &Path, data: &[u8]) -> Result<()> {

@@ -158,8 +158,11 @@ def check(path: Path) -> None:
             raise SystemExit(f"web release: retained external dependency {marker!r}")
     if re.search(r'(?:src|href)="(?:https?:)?//', document):
         raise SystemExit("web release: retained an external asset URL")
-    if path.stat().st_size > 16 * 1024 * 1024:
-        raise SystemExit("web release: standalone HTML exceeds 16 MiB")
+    # Four games (Lite and Prerelease at 20 and 30 fps), each carrying the Super Mario 64 world,
+    # make the embedded builder about 25 MiB (about 35 MiB as base64). GitHub Pages refuses files
+    # over 100 MB; that is the only ceiling.
+    if path.stat().st_size > 100_000_000:
+        raise SystemExit("web release: standalone HTML exceeds GitHub Pages' 100 MB file limit")
     print(f"web release: PASS ({path.stat().st_size} bytes)")
 
 

@@ -618,6 +618,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "61803da095bee82a81bb1a452ecc25d3b2f1416d1897eb86430c6159ef717c17"
 
 [[package]]
+name = "crunch64"
+version = "0.6.2"
+dependencies = [
+ "crc32fast",
+ "thiserror 2.0.19",
+]
+
+[[package]]
 name = "crunchy"
 version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1623,9 +1631,10 @@ dependencies = [
 
 [[package]]
 name = "marios-mask-builder"
-version = "0.5.2"
+version = "1.0.0"
 dependencies = [
  "anyhow",
+ "crunch64",
  "eframe",
  "flate2",
  "jni 0.21.1",
