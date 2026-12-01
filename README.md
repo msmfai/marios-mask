@@ -137,8 +137,14 @@ plus any NTSC Nintendo 64 revision of *Ocarina of Time*. The builder combines
 them locally on your computer.
 
 The simplest option is the **[browser builder](https://msmfai.github.io/marios-mask/)**.
-Choose your three ROMs, select your options, then build and download the patched
-ROM. The files never leave your device.
+Choose your three ROMs, an edition and a frame rate, then build and download the
+patched ROM. The files never leave your device.
+
+- **Lite** is Mario in Termina: the contained, stable game. Peach's Castle
+  stays shut and there are no stars.
+- **Prerelease** adds the whole Super Mario 64 game through Peach's Castle. It
+  is newer and less tested.
+- **20 fps** is recommended on a real N64. **30 fps** is experimental.
 
 Alternatively, use the standalone builder:
 
@@ -146,7 +152,8 @@ Alternatively, use the standalone builder:
 2. Under **Assets**, download **MariosMaskBuilder** for Windows, macOS, Linux,
    or Android.
 3. Extract it and open **MariosMaskBuilder**.
-4. Choose all three game files and where to save the result.
+4. Choose all three game files, an edition, a frame rate and where to save the
+   result.
 5. Click **Build Mario's Mask**.
 6. Open the new `Marios-Mask.z64` in an N64 emulator or flash cart.
 

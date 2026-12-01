@@ -21,8 +21,11 @@ fn run_cli_or_gui() -> Result<()> {
     let usage = || {
         anyhow::anyhow!(
             "usage: {} [--build <sm64-rom> <oot-rom> <mm-rom> <output.z64> \
-             [--mario-color RRGGBB] [--mode {}]]",
+             [--edition {}] [--fps 20|30] [--mario-color RRGGBB] [--mode {}]]",
             arguments[0],
+            marios_mask_builder::Edition::ALL
+                .map(|edition| edition.name())
+                .join("|"),
             marios_mask_builder::GameMode::ALL
                 .map(|mode| mode.name())
                 .join("|")
@@ -36,6 +39,17 @@ fn run_cli_or_gui() -> Result<()> {
     while let Some(flag) = flags.next() {
         let value = flags.next().ok_or_else(usage)?;
         match flag.as_str() {
+            "--edition" => {
+                let edition = marios_mask_builder::Edition::parse(value)
+                    .with_context(|| format!("unknown edition {value:?}"))?;
+                options.variant = marios_mask_builder::Variant::new(edition, options.variant.fps)?
+            }
+            "--fps" => {
+                let fps = value
+                    .parse()
+                    .with_context(|| format!("unknown frame rate {value:?}"))?;
+                options.variant = marios_mask_builder::Variant::new(options.variant.edition, fps)?
+            }
             "--mario-color" => options.mario_palette[1] = parse_rgb(value)?,
             "--mode" => {
                 options.game_mode = marios_mask_builder::GameMode::parse(value)
@@ -70,8 +84,8 @@ fn parse_rgb(value: &str) -> Result<[u8; 3]> {
 fn run_gui() -> Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([660.0, 620.0])
-            .with_min_inner_size([540.0, 540.0]),
+            .with_inner_size([660.0, 780.0])
+            .with_min_inner_size([540.0, 640.0]),
         ..Default::default()
     };
     eframe::run_native(
@@ -95,6 +109,7 @@ struct BuilderApp {
     messages: Option<Receiver<BuildMessage>>,
     mario_palette: marios_mask_builder::MarioPalette,
     game_mode: marios_mask_builder::GameMode,
+    variant: marios_mask_builder::Variant,
 }
 
 impl Default for BuilderApp {
@@ -109,6 +124,7 @@ impl Default for BuilderApp {
             messages: None,
             mario_palette: marios_mask_builder::BuildOptions::LINK_IS_REAL,
             game_mode: marios_mask_builder::GameMode::default(),
+            variant: marios_mask_builder::Variant::default(),
         }
     }
 }
@@ -171,6 +187,7 @@ impl BuilderApp {
         let options = marios_mask_builder::BuildOptions {
             mario_palette: self.mario_palette,
             game_mode: self.game_mode,
+            variant: self.variant,
         };
         let (sender, receiver) = mpsc::channel();
         self.messages = Some(receiver);
@@ -281,6 +298,27 @@ impl eframe::App for BuilderApp {
                     self.choose_output();
                 }
             });
+
+            ui.add_space(8.0);
+            ui.label("Edition");
+            for edition in marios_mask_builder::Edition::ALL {
+                ui.radio_value(&mut self.variant.edition, edition, edition.title())
+                    .on_hover_text(edition.summary());
+            }
+            ui.small(self.variant.edition.summary());
+
+            ui.add_space(8.0);
+            ui.label("Frame rate");
+            for fps in marios_mask_builder::Variant::FRAME_RATES {
+                let label = if fps == 30 {
+                    "30 fps (EXPERIMENTAL)".to_owned()
+                } else {
+                    format!("{fps} fps")
+                };
+                ui.radio_value(&mut self.variant.fps, fps, label)
+                    .on_hover_text(marios_mask_builder::Variant::fps_summary(fps));
+            }
+            ui.small(marios_mask_builder::Variant::fps_summary(self.variant.fps));
 
             ui.add_space(8.0);
             ui.label("Game mode");

@@ -1,6 +1,6 @@
 use wasm_bindgen::prelude::*;
 
-use crate::{build_from_rom_bytes_with_options, BuildOptions, GameMode};
+use crate::{build_from_rom_bytes_with_options, BuildOptions, Edition, GameMode, Variant};
 
 #[wasm_bindgen]
 pub fn build_marios_mask(
@@ -9,7 +9,13 @@ pub fn build_marios_mask(
     mm: Vec<u8>,
     palette: Vec<u8>,
     mode: String,
+    edition: String,
+    fps: u8,
 ) -> Result<Vec<u8>, JsValue> {
+    let edition = Edition::parse(&edition)
+        .ok_or_else(|| JsValue::from_str(&format!("Unknown edition {edition:?}")))?;
+    let variant =
+        Variant::new(edition, fps).map_err(|error| JsValue::from_str(&format!("{error:#}")))?;
     let game_mode = GameMode::parse(&mode)
         .ok_or_else(|| JsValue::from_str(&format!("Unknown game mode {mode:?}")))?;
     if palette.len() != 18 {
@@ -28,6 +34,7 @@ pub fn build_marios_mask(
         BuildOptions {
             mario_palette,
             game_mode,
+            variant,
         },
         |_| {},
     )
