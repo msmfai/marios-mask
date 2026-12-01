@@ -86,9 +86,12 @@ def main() -> int:
         and "versionName releaseVersion" in android_build,
         "Android versionName is not derived from VERSION",
     )
+    permissions = re.findall(r'<uses-permission\s+android:name="([^"]+)"', android_manifest)
     require(
-        "<uses-permission" not in android_manifest,
-        "Android builder must use the document picker without broad permissions",
+        android_manifest.count("<uses-permission") == len(permissions)
+        and permissions == ["android.permission.INTERNET"],
+        "Android builder must use the document picker; its only permission is INTERNET "
+        "(for the update check)",
     )
     android_asset = "MariosMaskBuilder-android.apk"
     require(android_asset in notes, "release notes omit the Android APK")
