@@ -7,7 +7,8 @@ const MIN_MATCH: usize = 8;
 const BUCKET_BITS: usize = 24;
 const BUCKET_COUNT: usize = 1 << BUCKET_BITS;
 const EMPTY: u32 = u32::MAX;
-const MAX_CANDIDATES: usize = 64;
+// The derived dictionaries are large; a deeper bounded hash-chain search finds better matches.
+const MAX_CANDIDATES: usize = 256;
 
 fn main() {
     if let Err(error) = run() {
@@ -53,14 +54,19 @@ fn create(
 ) -> Result<()> {
     let sm64 =
         fs::read(sm64_path).with_context(|| format!("could not read {}", sm64_path.display()))?;
+    let sm64 = marios_mask_builder::derived::sm64_source(
+        &sm64,
+        marios_mask_builder::variants::WORLD_SCALE,
+    )?;
     let mm = fs::read(mm_path).with_context(|| format!("could not read {}", mm_path.display()))?;
     let oot =
         fs::read(oot_path).with_context(|| format!("could not read {}", oot_path.display()))?;
-    let oot_source = marios_mask_builder::oot::stone_talon_source(&oot)?;
+    let talon = marios_mask_builder::oot::stone_talon_source(&oot)?.len();
+    let oot_source = marios_mask_builder::derived::oot_source(&oot)?;
     let output = fs::read(output_path)
         .with_context(|| format!("could not read {}", output_path.display()))?;
     ensure!(
-        find_source(&output, &oot_source).is_some(),
+        find_source(&output, &oot_source[..talon]).is_some(),
         "release output does not contain the complete locally derived OoT Talon source"
     );
     ensure!(
@@ -73,7 +79,7 @@ fn create(
         mm.len() + sm64.len() + oot_source.len(),
         BUCKET_COUNT
     );
-    let mut index = SourceIndex::new(&mm, &sm64, &oot_source);
+    let mut index = SourceIndex::new(&mm, &sm64, &oot_source, talon);
     eprintln!("Matching {} output bytes…", output.len());
     let commands = index.commands_for(&output);
     let encoded = recipe::encode(&mm, &sm64, &oot_source, &output, &commands)?;
@@ -83,7 +89,7 @@ fn create(
         .with_context(|| format!("could not write {}", recipe_path.display()))?;
     let (_, stats) = recipe::apply(&encoded, &mm, &sm64, &oot, &oot_source)?;
     ensure!(
-        stats.oot_bytes >= oot_source.len(),
+        stats.oot_bytes >= talon,
         "output does not contain a complete OoT-derived Talon asset"
     );
     print!("{}", stats.report());
@@ -95,9 +101,13 @@ fn verify(sm64_path: &Path, oot_path: &Path, mm_path: &Path, recipe_path: &Path)
     let sm64 =
         fs::read(sm64_path).with_context(|| format!("could not read {}", sm64_path.display()))?;
     let mm = fs::read(mm_path).with_context(|| format!("could not read {}", mm_path.display()))?;
+    let sm64 = marios_mask_builder::derived::sm64_source(
+        &sm64,
+        marios_mask_builder::variants::WORLD_SCALE,
+    )?;
     let oot =
         fs::read(oot_path).with_context(|| format!("could not read {}", oot_path.display()))?;
-    let oot_source = marios_mask_builder::oot::stone_talon_source(&oot)?;
+    let oot_source = marios_mask_builder::derived::oot_source(&oot)?;
     let encoded = fs::read(recipe_path)
         .with_context(|| format!("could not read {}", recipe_path.display()))?;
     let (_, stats) = recipe::apply(&encoded, &mm, &sm64, &oot, &oot_source)?;
@@ -110,6 +120,8 @@ struct SourceIndex<'a> {
     mm: &'a [u8],
     sm64: &'a [u8],
     oot: &'a [u8],
+    /// Length of the Talon object at the start of `oot`, copied whole when the output holds it.
+    talon: usize,
     input_heads: Vec<u32>,
     input_next: Vec<u32>,
     output_heads: Vec<u32>,
@@ -117,12 +129,13 @@ struct SourceIndex<'a> {
 }
 
 impl<'a> SourceIndex<'a> {
-    fn new(mm: &'a [u8], sm64: &'a [u8], oot: &'a [u8]) -> Self {
+    fn new(mm: &'a [u8], sm64: &'a [u8], oot: &'a [u8], talon: usize) -> Self {
         let total = mm.len() + sm64.len() + oot.len();
         let mut index = Self {
             mm,
             sm64,
             oot,
+            talon,
             input_heads: vec![EMPTY; BUCKET_COUNT],
             input_next: vec![EMPTY; total],
             output_heads: vec![EMPTY; BUCKET_COUNT],
@@ -149,7 +162,7 @@ impl<'a> SourceIndex<'a> {
         let mut commands = Vec::new();
         let mut position = 0;
         let mut literal_start = 0;
-        let protected_oot = find_source(output, self.oot);
+        let protected_oot = find_source(output, &self.oot[..self.talon]);
         while position + MIN_MATCH <= output.len() {
             if protected_oot == Some(position) {
                 if literal_start < position {
@@ -157,12 +170,12 @@ impl<'a> SourceIndex<'a> {
                 }
                 commands.push(Command::CopyOot {
                     offset: 0,
-                    length: self.oot.len() as u32,
+                    length: self.talon as u32,
                 });
-                for written in position..position + self.oot.len() {
+                for written in position..position + self.talon {
                     self.insert_output(output, written);
                 }
-                position += self.oot.len();
+                position += self.talon;
                 literal_start = position;
                 continue;
             }

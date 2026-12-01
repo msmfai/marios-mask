@@ -15,7 +15,7 @@ N64_MAGICS = {
     bytes.fromhex("37804012"),
     bytes.fromhex("40123780"),
 }
-MAX_UNPACKED_BYTES = 20 * 1024 * 1024
+MAX_UNPACKED_BYTES = 48 * 1024 * 1024
 
 
 def audit(root: Path) -> list[str]:

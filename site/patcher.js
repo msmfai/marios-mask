@@ -143,12 +143,20 @@ function selectedMode() {
   return document.querySelector('input[name="game-mode"]:checked').value;
 }
 
+function selectedVariant() {
+  return {
+    edition: document.querySelector('input[name="edition"]:checked').value,
+    fps: Number(document.querySelector('input[name="fps"]:checked').value),
+  };
+}
+
 function selectedPalette() {
   const preset = document.querySelector('input[name="mario-colour"]:checked').value;
   return palettes[preset] || customPalette.map((input) => rgbFromHex(input.value));
 }
 
 let builtMode = "classic";
+let builtVariant = { edition: "lite", fps: 20 };
 
 worker.addEventListener("message", async ({ data }) => {
   if (data.type === "ready") {
@@ -159,7 +167,7 @@ worker.addEventListener("message", async ({ data }) => {
   } else if (data.type === "complete") {
     downloadUrl = URL.createObjectURL(new Blob([data.rom], { type: "application/octet-stream" }));
     downloadRom.href = downloadUrl;
-    downloadRom.download = `Marios-Mask-v${await stableVersion}.z64`;
+    downloadRom.download = `Marios-Mask-v${await stableVersion}-${builtVariant.edition}-${builtVariant.fps}fps.z64`;
     downloadRom.hidden = false;
     downloadRom.click();
     countWebDownload(await stableVersion, builtMode);
@@ -187,12 +195,13 @@ buildButton.addEventListener("click", async () => {
   updateButton();
   setStatus("Reading local ROMs…");
   builtMode = selectedMode();
+  builtVariant = selectedVariant();
   try {
     const [sm64, oot, mm] = await Promise.all(
       Object.values(inputs).map((input) => input.files[0].arrayBuffer()),
     );
     worker.postMessage(
-      { type: "build", sm64, oot, mm, palette: selectedPalette(), mode: builtMode },
+      { type: "build", sm64, oot, mm, palette: selectedPalette(), mode: builtMode, ...builtVariant },
       [sm64, oot, mm],
     );
   } catch (error) {
