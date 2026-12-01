@@ -6,6 +6,8 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver};
 use std::time::Duration;
 
+mod update;
+
 fn main() {
     if let Err(error) = run_cli_or_gui() {
         eprintln!("Error: {error:#}");
@@ -110,6 +112,8 @@ struct BuilderApp {
     mario_palette: marios_mask_builder::MarioPalette,
     game_mode: marios_mask_builder::GameMode,
     variant: marios_mask_builder::Variant,
+    update: Option<update::Update>,
+    update_check: Option<Receiver<Option<update::Update>>>,
 }
 
 impl Default for BuilderApp {
@@ -125,6 +129,8 @@ impl Default for BuilderApp {
             mario_palette: marios_mask_builder::BuildOptions::LINK_IS_REAL,
             game_mode: marios_mask_builder::GameMode::default(),
             variant: marios_mask_builder::Variant::default(),
+            update: None,
+            update_check: Some(Self::start_update_check()),
         }
     }
 }
@@ -135,6 +141,23 @@ enum BuildMessage {
 }
 
 impl BuilderApp {
+    fn start_update_check() -> Receiver<Option<update::Update>> {
+        let (sender, receiver) = mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = sender.send(update::check());
+        });
+        receiver
+    }
+
+    fn poll_update_check(&mut self) {
+        if let Some(receiver) = &self.update_check {
+            if let Ok(update) = receiver.try_recv() {
+                self.update = update;
+                self.update_check = None;
+            }
+        }
+    }
+
     fn choose_rom(target: &mut String, title: &str) {
         let mut dialog = rfd::FileDialog::new().set_title(title).add_filter(
             "Nintendo 64 ROM",
@@ -260,11 +283,29 @@ impl BuilderApp {
 impl eframe::App for BuilderApp {
     fn update(&mut self, context: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_build();
+        self.poll_update_check();
         if self.messages.is_some() {
             context.request_repaint_after(Duration::from_millis(100));
+        } else if self.update_check.is_some() {
+            context.request_repaint_after(Duration::from_millis(500));
         }
 
         egui::CentralPanel::default().show(context, |ui| {
+            if let Some(update) = &self.update {
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.strong(format!(
+                            "Mario's Mask Beta {} is out. This builder is Beta {}.",
+                            update.version,
+                            env!("CARGO_PKG_VERSION")
+                        ));
+                        if ui.button("Download the new builder").clicked() {
+                            update::open(&update.url);
+                        }
+                    });
+                });
+                ui.add_space(8.0);
+            }
             ui.heading("Mario's Mask Builder");
             ui.label("Choose your NTSC-US game files to build locally.");
             ui.add_space(8.0);
