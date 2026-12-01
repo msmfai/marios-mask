@@ -59,4 +59,4 @@ jobs:
         run: |
           cargo test --manifest-path patcher/Cargo.toml --locked
           cargo build --release --manifest-path patcher/Cargo.toml --locked
-          test "$(wc -c < patcher/target/release/marios-mask-builder)" -le 16777216
+          test "$(wc -c < patcher/target/release/marios-mask-builder)" -le 50331648

@@ -35,8 +35,19 @@ FORBIDDEN_ROOTS = {
     "app", "assets", "build", "docs", "extracted", "out", "patches", "src",
     "state", "test", "toolchain",
 }
-RECIPE = "patcher/recipe/marios-mask.mmrecipe"
-EXPECTED_RECIPE_SHA256 = "4455620848990313ab2563ccecaee00bc23d208cad4b55a969c877e6385ff358"
+# One transparent recipe per ROM the release offers: Lite and Prerelease at 20 and 30 fps.
+RECIPES = {
+    "lite-20": "patcher/recipe/lite-20.mmrecipe",
+    "lite-30": "patcher/recipe/lite-30.mmrecipe",
+    "prerelease-20": "patcher/recipe/prerelease-20.mmrecipe",
+    "prerelease-30": "patcher/recipe/prerelease-30.mmrecipe",
+}
+EXPECTED_RECIPE_SHA256 = {
+    "lite-20": "7a2cc9eba4eced848aaa96fbc62a7a5b0150ab4b19cd6283d8992a7676632a68",
+    "lite-30": "c1ea96a78d713e3c928893b72629e231a5c347cdd96431c4af78121412d78151",
+    "prerelease-20": "057f1daa323ed2c297de0961cb19b2d8248fbfba80b52de82b81fe22648fc2fe",
+    "prerelease-30": "8f88d8ee88fb4478a4d4a444b5b5b6ce89a92df365ee38f5904bc98eda9c055f",
+}
 REVIEWED_MEDIA_SHA256 = {
     "assets/juno-logo.png": (
         "771286cb1173c678d0d6cbaac45653e66d732c92cbc66bb977c8850c6b1e2c95",
@@ -74,9 +85,15 @@ REQUIRED = {
     "patcher/Cargo.toml",
     "patcher/recipe/FORMAT.md",
     "patcher/recipe/REPORT.md",
-    RECIPE,
+    *RECIPES.values(),
+    "patcher/build.rs",
     "patcher/src/bin/recipe_tool.rs",
+    "patcher/src/derived.rs",
     "patcher/src/lib.rs",
+    "patcher/src/oot_common.rs",
+    "patcher/src/variants.rs",
+    "patcher/vendor/crunch64/Cargo.toml",
+    "patcher/vendor/crunch64/LICENSE",
     "patcher/src/oot.rs",
     "patcher/src/main.rs",
     "patcher/src/recipe.rs",
@@ -113,7 +130,9 @@ RECIPE_LAYOUTS = {
     b"MMRECP02": (148, 144, {0, 1, 3, 4}),
     b"MMRECP03": (148, 144, {0, 1, 3, 4}),
 }
-MAX_RECIPE_BYTES = 8 * 1024 * 1024
+# Every ROM carries the Super Mario 64 world, which the builder compresses after rebuilding the
+# uncompressed image; its recipes are about 20-22 MiB.
+MAX_RECIPE_BYTES = 32 * 1024 * 1024
 MAX_OUTPUT_BYTES = 128 * 1024 * 1024
 MAX_COMMANDS = 8_000_000
 
@@ -270,14 +289,19 @@ def audit(tree: Path) -> list[str]:
         if reason:
             failures.append(f"history blob {name}: {reason}")
 
-    current_recipe = tree / RECIPE
-    if current_recipe.is_file():
+    for variant, recipe in RECIPES.items():
+        current_recipe = tree / recipe
+        if not current_recipe.is_file():
+            continue
         digest = hashlib.sha256(current_recipe.read_bytes()).hexdigest()
-        print(f"transparent recipe SHA-256: {digest}")
-        if digest != EXPECTED_RECIPE_SHA256:
+        print(f"transparent recipe {variant} SHA-256: {digest}")
+        if digest != EXPECTED_RECIPE_SHA256[variant]:
             failures.append(
-                f"{RECIPE}: SHA-256 {digest} does not match the reviewed release pin"
+                f"{recipe}: SHA-256 {digest} does not match the reviewed release pin"
             )
+    for name in current_files(tree):
+        if name.endswith(".mmrecipe") and name not in RECIPES.values():
+            failures.append(f"{name}: recipe is not one of the pinned release variants")
     return failures
 
 
