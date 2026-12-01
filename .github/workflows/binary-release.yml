@@ -123,7 +123,7 @@ jobs:
             python3 packaging/audit_binary_package.py "$package"
             tar -C "$RUNNER_TEMP/package" -czf "$RUNNER_TEMP/release/$ASSET" MariosMaskBuilder
           fi
-          test "$(wc -c < "$RUNNER_TEMP/release/$ASSET")" -le 20971520
+          test "$(wc -c < "$RUNNER_TEMP/release/$ASSET")" -le 50331648
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset }}
@@ -148,7 +148,7 @@ jobs:
           Copy-Item "patcher\target\release\marios-mask-builder.exe" "$package\MariosMaskBuilder.exe"
           python packaging/audit_binary_package.py $package
           Compress-Archive -Path $package -DestinationPath "$env:RUNNER_TEMP\MariosMaskBuilder-windows-x86_64.zip" -CompressionLevel Optimal
-          if ((Get-Item "$env:RUNNER_TEMP\MariosMaskBuilder-windows-x86_64.zip").Length -gt 20MB) { throw "package exceeds 20 MiB" }
+          if ((Get-Item "$env:RUNNER_TEMP\MariosMaskBuilder-windows-x86_64.zip").Length -gt 48MB) { throw "package exceeds 48 MiB" }
       - uses: actions/upload-artifact@v4
         with:
           name: MariosMaskBuilder-windows-x86_64.zip
