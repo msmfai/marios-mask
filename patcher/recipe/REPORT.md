@@ -1,17 +1,17 @@
 # Current recipe report
 
-These recipes were generated from the Mario's Mask Beta 1.1.0 release candidate: Lite and
+These recipes were generated from the Mario's Mask Beta 1.2.0 release candidate: Lite and
 Prerelease at 20 and 30 fps. Each rebuilds its game's uncompressed image; the
 builder then packs the cartridge (see FORMAT.md).
 
 | Recipe | MM origin | SM64 origin | OoT origin | Literal origin | Image bytes | Recipe bytes |
 |---|---:|---:|---:|---:|---:|---:|
-| lite-20 | 47,769,623 | 7,642,894 | 5,118,744 | 20,078,019 | 80,609,280 | 19,603,918 |
-| lite-30 | 45,871,933 | 7,654,661 | 7,700,587 | 21,610,323 | 82,837,504 | 21,826,626 |
-| prerelease-20 | 47,767,879 | 7,640,254 | 5,117,277 | 20,083,870 | 80,609,280 | 19,606,175 |
-| prerelease-30 | 45,870,416 | 7,653,918 | 7,701,020 | 21,612,150 | 82,837,504 | 21,828,325 |
+| lite-20 | 47,772,200 | 7,709,128 | 5,121,521 | 20,137,503 | 80,740,352 | 19,672,286 |
+| lite-30 | 45,877,600 | 7,659,997 | 7,625,639 | 21,674,268 | 82,837,504 | 21,894,269 |
+| prerelease-20 | 47,770,374 | 7,704,475 | 5,124,539 | 20,140,964 | 80,740,352 | 19,674,311 |
+| prerelease-30 | 45,881,346 | 7,661,074 | 7,623,666 | 21,671,418 | 82,837,504 | 21,896,347 |
 
-- `lite-20`: image SHA-256 `806594a6e40edd88893aaf9c764aced518900b1b44cf894c3d4f31c33a569b13`; ROM SHA-1 `73ba2f980a90fa903a6c99dbcee9a73eb6de7fe6`, SHA-256 `f30122938424fda9eac0edea941e262df631ea619f534016a005430641448927`; literal payload SHA-256 `3ad2a33dba9d3f784622a67eccf71cc157227b7c7f8409fe7ded699bb94ba965`
-- `lite-30`: image SHA-256 `8999cbea261882a3e51d932dc404f621638b05011be31db00a77bc6c824a7984`; ROM SHA-1 `764609ba436593a840678fef0d7a3f83171a4bbe`, SHA-256 `67f886b283dbb4933d36fe115147dc372fa9077f85bc2ddef1d78663ff28f596`; literal payload SHA-256 `a3885b3d54203257925d5d62a360505cfe5b9f66847ae47ba74c1b98705e3a5c`
-- `prerelease-20`: image SHA-256 `f95655206fb547a9ee3aec293ee7a43f750d540fbda728c780ef82c75fb192e4`; ROM SHA-1 `8c5be25d2ae799bceb83dc780711c6d4b190d5d0`, SHA-256 `6b0a5e9bdd59558842df71b365a01d22580916eea4d81a29da4b5f7f23fc60a7`; literal payload SHA-256 `42a5fc6e0804ab7386cc27d177c5229aaaa838866caa593d4e74698237137935`
-- `prerelease-30`: image SHA-256 `16a1e8ba41aaaa8f706676dcc22e6b1937a9f0c9fe3e44df8eab78c4457622fb`; ROM SHA-1 `4e9169676ed7c2d80a0de78be507d05d03a9116a`, SHA-256 `67d6998dd49032cbfbc0515f75a350ef3c6f3bbb0fad8f5e2749290472ae898e`; literal payload SHA-256 `143837234c9da4f0e789ac5bd8286aa96d69fde6659d67c2a88f53e1721ea9b3`
+- `lite-20`: image SHA-256 `146861cf9c9193276657d849d909fe49e054dab8f105ad3701beebba24b2235e`; ROM SHA-1 `43d47131b1f0dc695c7c55ffafb2e63d5275cdd1`, SHA-256 `ac62c2ce35678bd14dc39c48fa583033f2e8efaae2be6ca4c59585c03d75212e`; literal payload SHA-256 `6e8b8b97e5bd0860cbe837df35eefa738ed01907f4d8f21a60b65d24b3d257b8`
+- `lite-30`: image SHA-256 `7b068265220aa34ced720d049c48537610b0ec3e63216044f62be221c7202763`; ROM SHA-1 `544ec333a4be6c1045e298b10b251ea5cab76477`, SHA-256 `4329158a689064a0e7b9f941131374d131756be7581283553daa56a0dfd2ab97`; literal payload SHA-256 `f6cb1d6043d26bd8d73b060cfa7f0ec8a71397ee1f113aaaad802f4a3dacf523`
+- `prerelease-20`: image SHA-256 `4dcc5e8ca076a01086c07d11530d50904ce4a0445a8b80a8ba864b7c9896ed5b`; ROM SHA-1 `12eace48a280172ea4bb61b77404fa984d36a695`, SHA-256 `80a1d5841c616cb6d909dc2c6cf66123ff5ccc56b28907c99546c2c51f554686`; literal payload SHA-256 `452301663c2c87a324df92494356a2a4722c2383959c718abf3cbd3b008c27b7`
+- `prerelease-30`: image SHA-256 `8e05d51668b67ddc57228c241b64cadd4a92598213b9e6276dde72ede378e6cc`; ROM SHA-1 `71d215d045565c38217103edd0a20907bf58eac5`, SHA-256 `445271da6bf3b1d25b5b6dda87181bfbb6891855eb55078e2cdd9c3372358559`; literal payload SHA-256 `6bc029482a76a39282b3e90fb2c12a60f1d03f3a198a11fe9fbe138b3c055bf6`
