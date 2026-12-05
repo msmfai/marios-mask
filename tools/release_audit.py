@@ -43,10 +43,10 @@ RECIPES = {
     "prerelease-30": "patcher/recipe/prerelease-30.mmrecipe",
 }
 EXPECTED_RECIPE_SHA256 = {
-    "lite-20": "0eec1bf11e6708c72595d2b18264d42121c51a724a33e44fb1d71c6f47241d6b",
-    "lite-30": "ca545e98152e95bab9d484c20055b8eab59155433e937db559d989bc765cea6b",
-    "prerelease-20": "4d8e715df5f36acf8b6f248092147a472d7cdd2f2d3d29cfe57a2251786cd1d9",
-    "prerelease-30": "b72d2d4bf5e6a0a5bfebc37d9ce0c9bf2a923aac45bc9868930b41fcc022535f",
+    "lite-20": "3c8de94d2945c8e77582d10e6f52ce91832dde6c157c83f88e01cd4469615dea",
+    "lite-30": "ad356f9e7a12030adae188e44e7b133edd36ea9164507638d250676b72dca85f",
+    "prerelease-20": "657862ce0327a54aac7d9094198e67f4dad6f7977f97794043835f0b82e6d6e6",
+    "prerelease-30": "e6f75c56f70a786388f828d69c1abae3b222d6383caf0394171069b5eea8e6ce",
 }
 REVIEWED_MEDIA_SHA256 = {
     "assets/juno-logo.png": (
