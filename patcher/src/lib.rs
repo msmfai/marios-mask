@@ -88,7 +88,7 @@ impl GameMode {
 }
 
 /// Which game: Lite (Mario in Termina, the contained and stable edition) or Prerelease (Termina
-/// and the whole Super Mario 64 game, newer and less tested).
+/// and the whole Super Mario 64 game, a playtest build: expect bugs).
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum Edition {
     #[default]
@@ -117,7 +117,7 @@ impl Edition {
         match self {
             Edition::Lite => "Mario in Termina. Peach's Castle stays shut; no stars.",
             Edition::Prerelease => {
-                "Termina and the whole Super Mario 64 game. Newer and less tested."
+                "Termina and the whole Super Mario 64 game. This is a playtest build: expect bugs."
             }
         }
     }

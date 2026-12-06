@@ -239,7 +239,7 @@ public final class MainActivity extends Activity {
         editions.addView(choice("Lite", "Mario in Termina. Peach's Castle stays shut; no stars.",
             edition.equals("lite"), () -> edition = "lite"));
         editions.addView(choice("Prerelease",
-            "Termina and the whole Super Mario 64 game. Newer and less tested.",
+            "Termina and the whole Super Mario 64 game. This is a playtest build: expect bugs.",
             edition.equals("prerelease"), () -> edition = "prerelease"));
         content.addView(editions);
         content.addView(spacer());
