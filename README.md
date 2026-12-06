@@ -143,7 +143,7 @@ patched ROM. The files never leave your device.
 - **Lite** is Mario in Termina: the contained, stable game. Peach's Castle
   stays shut and there are no stars.
 - **Prerelease** adds the whole Super Mario 64 game through Peach's Castle. It
-  is newer and less tested.
+  is a playtest build: expect bugs.
 - **20 fps** is recommended on a real N64. **30 fps** is experimental.
 
 Alternatively, use the standalone builder:
