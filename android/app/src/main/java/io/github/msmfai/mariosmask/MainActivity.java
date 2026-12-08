@@ -60,8 +60,8 @@ public final class MainActivity extends Activity {
     private LinearLayout contentLayout;
     private final int[] marioColor = {24, 88, 22};
     private final SeekBar[] colorSliders = new SeekBar[3];
-    // Names match the native builder's GameMode::name(); classic is the default.
-    private String gameMode = "classic";
+    // Names match the native builder's GameMode::name(); standard is the default.
+    private String gameMode = "standard";
     // Names match the native builder's Edition::name(); Lite at 20 fps is the default.
     private String edition = "lite";
     private int fps = 20;
@@ -76,7 +76,7 @@ public final class MainActivity extends Activity {
             marioColor[0] = state.getInt("marioRed", 24);
             marioColor[1] = state.getInt("marioGreen", 88);
             marioColor[2] = state.getInt("marioBlue", 22);
-            gameMode = state.getString("gameMode", "classic");
+            gameMode = state.getString("gameMode", "standard");
             edition = state.getString("edition", "lite");
             fps = state.getInt("fps", 20);
         }
@@ -260,10 +260,10 @@ public final class MainActivity extends Activity {
         modeTitle.setTypeface(modeTitle.getTypeface(), android.graphics.Typeface.BOLD);
         content.addView(modeTitle);
         RadioGroup modes = new RadioGroup(this);
-        modes.addView(modeOption("classic", "Classic",
-            "Enhanced Mode on C-Up. Firing Mario from the Bow costs 1 arrow."));
         modes.addView(modeOption("standard", "Standard",
             "No Enhanced Mode. Firing Mario from the Bow costs 5 arrows."));
+        modes.addView(modeOption("classic", "Classic",
+            "Enhanced Mode on D-Up. Firing Mario from the Bow costs 1 arrow."));
         RadioButton challenge = modeOption("challenge", "Challenge", "Coming soon");
         challenge.setEnabled(false);
         modes.addView(challenge);
