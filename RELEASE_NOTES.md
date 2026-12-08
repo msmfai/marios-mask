@@ -1,21 +1,32 @@
-# Mario's Mask Beta 1.4.0
+# Mario's Mask Beta 1.5.1
 
 ## About this release
 
-The game is now basically stable, so this release begins locking in the structure of the code base and clearing out artefacts left by AI-assisted development. We intend to open source the project soon. The documentation, the README included, will soon be rewritten entirely by hand: the game no longer changes fast enough for quick AI-written updates to be worth their lower quality.
+A new controller layout, Mario's first-person view is back, and a second controller gives Mario an analogue camera.
+
+## New controller layout
+
+The camera is on the C-buttons and the items are on the D-pad (#106):
+
+- **C-Left / C-Right** turn the camera. **C-Up / C-Down** zoom it in and out.
+- **C-Up when fully zoomed in** gives a first-person view. Mario has Super Mario 64's own: look around with the stick, and leave with C-Down, A or B. Looking up at the sun in the castle lobby takes him to the Tower of the Wing Cap again (10 stars or more).
+- **D-Left / D-Down / D-Right** use the equipped items. **D-Up** turns Enhanced Mode on and off (Classic mode).
+- **L** switches to the original layout (camera on the D-pad, items on the C-buttons) and back, with a sound. The game remembers your choice.
+
+Message boxes and the ocarina keep their usual buttons in both layouts. The minimap is always shown, since L no longer toggles it.
+
+## Analogue camera
+
+With a second controller plugged in, moving its stick gives Mario an analogue camera: Puppy Camera 2 by Fazana, from HackerSM64. Press any camera button on the first controller to go back to the normal camera.
+
+## Standard is the default mode
+
+The builders now start on **Standard** mode. Choose **Classic** for Enhanced Mode on D-Up and one-arrow Bow shots.
 
 ## Fixed
 
-All in the Prerelease edition (the Super Mario 64 levels).
-
-- **Hoot the owl in Whomp's Fortress works.** His face draws again, and Mario grabs him where he flies instead of being pushed into a wall. Link can hookshot the owl once he is awake and hang below him, steering him with the stick as Mario does, with Super Mario 64's owl camera. His first line now plays once. (#102)
-- **The snowball in Snowman's Lost His Head (Cool, Cool Mountain) talks and rolls,** so the star can be won, by Mario and by Link. (#108)
-- **Castle doors open only from close by,** at Super Mario 64's reach. They could be opened from much too far away. (#110)
-- **Link jumps automatically at the river's edge in the Cavern of the Metal Cap** again, as he did before the course was imported whole. (#109)
-
-The castle Toads talk once each visit, as in Super Mario 64: walk away and come back to talk again (#107).
-
-Every builder now describes the Prerelease edition plainly as a playtest build.
+- **Thawing the frozen Goron Elder no longer crashes the game at 30 fps,** with hot spring water or a fire arrow, as Mario or as Goron Link. Thanks to the player who reported it.
+- **Cutscene sounds play on time at 30 fps.** In Skull Kid's scenes, Tatl and Tael's, the Ocarina falling from the Clock Tower and the ending, many sounds and music cues played early.
 
 ## Get the game
 
