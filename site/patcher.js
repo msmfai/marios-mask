@@ -155,7 +155,7 @@ function selectedPalette() {
   return palettes[preset] || customPalette.map((input) => rgbFromHex(input.value));
 }
 
-let builtMode = "classic";
+let builtMode = "standard";
 let builtVariant = { edition: "lite", fps: 20 };
 
 worker.addEventListener("message", async ({ data }) => {

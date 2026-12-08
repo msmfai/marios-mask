@@ -58,22 +58,25 @@ These controls apply while wearing the Brother's Mask:
 
 | Control | Action |
 |---|---|
-| D-pad left / right | Rotate the camera around Mario |
-| D-pad up / down | Zoom the camera in or out |
-| C-Up | Toggle Enhanced Mode (Classic mode only) |
-| C-Left / Down / Right | Use equipped items |
+| C-Left / Right | Rotate the camera around Mario |
+| C-Up / Down | Zoom the camera in or out |
+| C-Up, fully zoomed in | First-person view (leave with C-Down, A or B) |
+| D-Up | Toggle Enhanced Mode (Classic mode only) |
+| D-Left / Down / Right | Use equipped items |
+| L | Switch to the original layout (D-pad camera, C-button items) and back; the game remembers it |
 | R | Z-target |
 
 Enhanced Mode consumes magic while active and gives Mario his more extreme
-movement and strength abilities. Press C-Up again to turn it off.
+movement and strength abilities. Press D-Up again to turn it off. Message boxes
+and the ocarina keep their usual buttons in both layouts.
 
 ### Game modes
 
 Choose a game mode when you build your ROM:
 
-- **Classic** (default): Enhanced Mode on C-Up. Firing Mario from the Bow costs
-  1 arrow.
-- **Standard**: no Enhanced Mode. Firing Mario from the Bow costs 5 arrows.
+- **Standard** (default): no Enhanced Mode. Firing Mario from the Bow costs 5
+  arrows.
+- **Classic**: Enhanced Mode on D-Up. Firing Mario from the Bow costs 1 arrow.
 - **Challenge**: coming soon.
 
 ## Discover a classic power-up
