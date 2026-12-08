@@ -56,9 +56,9 @@ def main(require_built_patcher: bool = False) -> int:
     )
     require(
         html.count('name="game-mode"') == 3
-        and 'value="classic" checked' in html
+        and 'value="standard" checked' in html
         and 'value="challenge" disabled' in html,
-        "patcher must offer Classic (default), Standard and a disabled Challenge mode",
+        "patcher must offer Standard (default), Classic and a disabled Challenge mode",
     )
     require("data.mode" in worker_script, "web worker must pass the chosen game mode")
     require("<h1>Mario's Mask</h1>" in html, "missing project title")
@@ -153,13 +153,16 @@ def main(require_built_patcher: bool = False) -> int:
         html.count('src="n64-controller.svg"') == 2,
         "Mario controls diagram must be shown on the patcher",
     )
-    for label in ("Player 1", "Player 2", "D-pad", "Camera orbit / zoom", "Alt camera"):
+    for label in ("Player 1", "Player 2", "Camera orbit", "Camera zoom", "Analogue camera"):
         require(label in html, f"controls diagram is missing {label}")
     require(
-        '<div><dt><b>3</b>C-Up</dt><dd>Enhanced Mode (Classic)</dd></div>' in html
-        and '<div><dt><b>10</b>C-Left / Down / Right</dt><dd>Items</dd></div>' in html
+        '<div><dt><b>2</b>C-Left / Right</dt><dd>Camera orbit</dd></div>' in html
+        and '<div><dt><b>3</b>D-Up</dt><dd>Enhanced Mode (Classic)</dd></div>' in html
+        and '<div><dt><b>10</b>D-Left / Down / Right</dt><dd>Items</dd></div>' in html
+        and '<b>12</b>L</dt>' in html
         and '<div><dt><b>8</b>R</dt><dd>Z-target</dd></div>' in html,
-        "controls diagram must show the current C-Up enhanced-mode and R target scheme",
+        "controls diagram must show the current layout (camera on C, items and D-Up enhanced mode "
+        "on the D-pad, L to switch) and the R target scheme",
     )
     for song in ("Song of Mushroom Melodies", "Song of Borrowed Voices"):
         require(song in html, f"soundtrack controls are missing {song}")
@@ -178,8 +181,9 @@ def main(require_built_patcher: bool = False) -> int:
         "N64 controller asset must retain its CC0 provenance",
     )
     require(
-        '<div><dt><b>9</b>Control stick</dt><dd>Alt camera</dd></div>' in html,
-        "Player 2 alternate camera must use control marker 9",
+        '<div><dt><b>9</b>Control stick</dt><dd>Analogue camera for Mario; any Player 1 camera button '
+        'returns to the normal camera</dd></div>' in html,
+        "Player 2 analogue camera must use control marker 9",
     )
     require(
         (SITE / "controls-proof.html").is_file()

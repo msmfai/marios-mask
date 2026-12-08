@@ -91,12 +91,12 @@
           <h2 id="mode-section-title">Game mode</h2>
           <div class="colour-options">
             <label class="colour-option mode-option">
-              <input type="radio" name="game-mode" value="classic" checked>
-              <span><strong>Classic</strong><small>Enhanced Mode on C-Up. Firing Mario from the Bow costs 1 arrow.</small></span>
+              <input type="radio" name="game-mode" value="standard" checked>
+              <span><strong>Standard</strong><small>No Enhanced Mode. Firing Mario from the Bow costs 5 arrows.</small></span>
             </label>
             <label class="colour-option mode-option">
-              <input type="radio" name="game-mode" value="standard">
-              <span><strong>Standard</strong><small>No Enhanced Mode. Firing Mario from the Bow costs 5 arrows.</small></span>
+              <input type="radio" name="game-mode" value="classic">
+              <span><strong>Classic</strong><small>Enhanced Mode on D-Up. Firing Mario from the Bow costs 1 arrow.</small></span>
             </label>
             <label class="colour-option mode-option" aria-disabled="true">
               <input type="radio" name="game-mode" value="challenge" disabled>
@@ -170,9 +170,11 @@
               <div class="controller-art">
                 <img src="n64-controller.svg" alt="Nintendo 64 controller">
                 <i class="control-marker marker-move">1</i>
-                <i class="control-marker marker-camera">2</i>
+                <i class="control-marker marker-camera-turn">2</i>
                 <i class="control-marker marker-enhanced">3</i>
                 <i class="control-marker marker-items">10</i>
+                <i class="control-marker marker-camera-zoom">11</i>
+                <i class="control-marker marker-layout">12</i>
                 <i class="control-marker marker-jump">4</i>
                 <i class="control-marker marker-action">5</i>
                 <i class="control-marker marker-start">6</i>
@@ -181,9 +183,11 @@
               </div>
               <dl class="control-key">
                 <div><dt><b>1</b>Control stick</dt><dd>Move</dd></div>
-                <div><dt><b>2</b>D-pad</dt><dd>Camera orbit / zoom</dd></div>
-                <div><dt><b>3</b>C-Up</dt><dd>Enhanced Mode (Classic)</dd></div>
-                <div><dt><b>10</b>C-Left / Down / Right</dt><dd>Items</dd></div>
+                <div><dt><b>2</b>C-Left / Right</dt><dd>Camera orbit</dd></div>
+                <div><dt><b>11</b>C-Up / Down</dt><dd>Camera zoom; C-Up fully zoomed in: first person</dd></div>
+                <div><dt><b>3</b>D-Up</dt><dd>Enhanced Mode (Classic)</dd></div>
+                <div><dt><b>10</b>D-Left / Down / Right</dt><dd>Items</dd></div>
+                <div><dt><b>12</b>L</dt><dd>Switch to the original layout (D-pad camera, C items) and back; remembered</dd></div>
                 <div><dt><b>4</b>A</dt><dd>Jump</dd></div>
                 <div><dt><b>5</b>B</dt><dd>Attack / carry / throw</dd></div>
                 <div><dt><b>6</b>Start</dt><dd>Pause</dd></div>
@@ -199,7 +203,7 @@
                 <i class="control-marker marker-move">9</i>
               </div>
               <dl class="control-key">
-                <div><dt><b>9</b>Control stick</dt><dd>Alt camera</dd></div>
+                <div><dt><b>9</b>Control stick</dt><dd>Analogue camera for Mario; any Player 1 camera button returns to the normal camera</dd></div>
               </dl>
             </section>
           </div>

@@ -315,9 +315,11 @@ small {
 }
 
 .marker-move { left: 50%; top: 55%; }
-.marker-camera { left: 19.35%; top: 31.22%; }
-.marker-enhanced { left: 82.6576%; top: 22.9543%; }
-.marker-items { left: 82.6576%; top: 34.5159%; }
+.marker-camera-turn { left: 76.75%; top: 28.6%; }
+.marker-camera-zoom { left: 82.6576%; top: 22.9543%; }
+.marker-enhanced { left: 19.35%; top: 25%; }
+.marker-items { left: 19.35%; top: 36.5%; }
+.marker-layout { left: 18.91%; top: 12.56%; }
 .marker-jump { left: 75%; top: 42%; }
 .marker-action { left: 68.56%; top: 35.18%; }
 .marker-start { left: 50%; top: 36%; }

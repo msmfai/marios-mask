@@ -37,20 +37,20 @@ const BUILD_OPTION_GAME_MODE: usize = 0;
 
 pub type MarioPalette = [[u8; 3]; 6];
 
-/// How the game plays. Classic is the default and the release the private
-/// gates verify byte-for-byte; every other mode differs only in the options
-/// record.
+/// How the game plays. Standard is the default (since Beta 1.5.0) and the
+/// release the private gates verify byte-for-byte; every other mode differs
+/// only in the options record.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum GameMode {
-    Standard,
     #[default]
+    Standard,
     Classic,
 }
 
 impl GameMode {
     /// Modes a player can choose today. Challenge mode is announced in the
     /// builders but has no record value until it ships.
-    pub const ALL: [GameMode; 2] = [GameMode::Classic, GameMode::Standard];
+    pub const ALL: [GameMode; 2] = [GameMode::Standard, GameMode::Classic];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -69,7 +69,7 @@ impl GameMode {
     pub fn summary(self) -> &'static str {
         match self {
             GameMode::Standard => "No Enhanced Mode. Firing Mario from the Bow costs 5 arrows.",
-            GameMode::Classic => "Enhanced Mode on C-Up. Firing Mario from the Bow costs 1 arrow.",
+            GameMode::Classic => "Enhanced Mode on D-Up. Firing Mario from the Bow costs 1 arrow.",
         }
     }
 
@@ -829,13 +829,13 @@ mod tests {
         rom.extend(options_record());
         rom.extend([0x66u8; 0x40]);
         let before = rom.clone();
-        let standard = BuildOptions {
-            game_mode: GameMode::Standard,
+        let classic = BuildOptions {
+            game_mode: GameMode::Classic,
             ..BuildOptions::default()
         };
-        apply_build_options(&mut rom, standard).unwrap();
+        apply_build_options(&mut rom, classic).unwrap();
         let slot = 0x40 + 8 + 2 + BUILD_OPTION_GAME_MODE;
-        assert_eq!(rom[slot], 0);
+        assert_eq!(rom[slot], 1);
         assert_eq!(&rom[..slot], &before[..slot]);
         assert_eq!(&rom[slot + 1..], &before[slot + 1..]);
         apply_build_options(&mut rom, BuildOptions::default()).unwrap();
