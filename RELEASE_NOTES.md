@@ -1,40 +1,22 @@
-# Mario's Mask Beta 1.5.1
+# Mario's Mask Beta 1.6.0
 
-## About this release
+Link can explore more of Super Mario 64 with the hookshot, alongside fixes for star reveals, music and the secret slide.
 
-A new controller layout, Mario's first-person view is back, and a second controller gives Mario an analogue camera.
+## Changes
 
-## New controller layout
-
-The camera is on the C-buttons and the items are on the D-pad (#106):
-
-- **C-Left / C-Right** turn the camera. **C-Up / C-Down** zoom it in and out.
-- **C-Up when fully zoomed in** gives a first-person view. Mario has Super Mario 64's own: look around with the stick, and leave with C-Down, A or B. Looking up at the sun in the castle lobby takes him to the Tower of the Wing Cap again (10 stars or more).
-- **D-Left / D-Down / D-Right** use the equipped items. **D-Up** turns Enhanced Mode on and off (Classic mode).
-- **L** switches to the original layout (camera on the D-pad, items on the C-buttons) and back, with a sound. The game remembers your choice.
-
-Message boxes and the ocarina keep their usual buttons in both layouts. The minimap is always shown, since L no longer toggles it.
-
-## Analogue camera
-
-With a second controller plugged in, moving its stick gives Mario an analogue camera: Puppy Camera 2 by Fazana, from HackerSM64. Press any camera button on the first controller to go back to the normal camera.
-
-## Standard is the default mode
-
-The builders now start on **Standard** mode. Choose **Classic** for Enhanced Mode on D-Up and one-arrow Bow shots.
-
-## Fixed
-
-- **Thawing the frozen Goron Elder no longer crashes the game at 30 fps,** with hot spring water or a fire arrow, as Mario or as Goron Link. Thanks to the player who reported it.
-- **Cutscene sounds play on time at 30 fps.** In Skull Kid's scenes, Tatl and Tael's, the Ocarina falling from the Clock Tower and the ending, many sounds and music cues played early.
+- The hookshot works on more natural surfaces, including grass, dirt, sand and snow, as well as climbable walls and hanging ceilings.
+- Hookshotting suitable floating-island undersides can put Link directly onto the ledge. Metal fences support climbing and walking, including the Whomp's Fortress star cage.
+- Fixed missing and off-key notes with SM64 music and instruments, including the star-appears jingle.
+- Fixed the Tower of the Wing Cap star collection and Mario's movement, pose and camera during star reveals.
+- Mario's wing-cap wings flash as the power is about to expire.
+- Beating the Princess's Secret Slide time produces one reward star.
+- Peach's bedroom Toad shop always plays the Zelda shop music, regardless of music preferences.
 
 ## Get the game
 
-Use the [web patcher](https://msmfai.github.io/marios-mask/) or a downloadable builder with your own ROMs and choose an edition and a frame rate. All processing happens locally on your device. Download `MariosMaskBuilder-web.html` below for the same patcher offline.
+Use the [web patcher](https://msmfai.github.io/marios-mask/) or a downloadable builder with your own ROMs. All processing happens locally on your device.
 
 Bring your own NTSC Nintendo 64 ROMs for Super Mario 64, Majora's Mask, and Ocarina of Time (any NTSC revision of Ocarina of Time).
-
-## Downloads
 
 | Platform | Asset |
 |---|---|
