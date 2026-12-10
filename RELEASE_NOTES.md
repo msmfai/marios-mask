@@ -1,22 +1,48 @@
 # Mario's Mask Beta 1.8.0
 
-## Changes
+**Play Majora’s Mask as Mario. Explore Super Mario 64 as Link.**
+
+The Prerelease edition brings the two adventures together: Termina, Peach’s Castle,
+all 15 main SM64 courses, secret stages and the 120-star hunt. Bring Zelda’s forms
+and equipment into familiar courses, or take Mario’s movement through Majora’s Mask.
+
+## Start playing
+
+**[Build in your browser →](https://msmfai.github.io/marios-mask/)**
+
+Choose your edition inside the builder:
+
+| Edition | What you can play |
+|---|---|
+| **Prerelease** | The combined adventure, including the castle, SM64 courses and stars. This is an ongoing playtest; expect bugs. |
+| **Lite** | Mario in Termina. Peach’s Castle stays shut and there are no SM64 stars. |
+
+Both editions are included in every builder below. **Prerelease is an edition**,
+not the experimental release channel; it is available in this Beta release.
+Choose **20 fps** for real N64 hardware; **30 fps** is experimental.
+
+You need your own supported US Majora’s Mask and Super Mario 64 ROMs, plus
+NTSC Ocarina of Time 1.0, 1.1 or 1.2. Your files are processed locally and never uploaded.
+
+## Download a builder
+
+Use the browser link above or choose a standalone package:
+
+| Platform | Download |
+|---|---|
+| Android | [MariosMaskBuilder-android.apk](https://github.com/msmfai/marios-mask/releases/download/beta-v1.8.0/MariosMaskBuilder-android.apk) |
+| Linux (x86_64) | [MariosMaskBuilder-linux-x86_64.tar.gz](https://github.com/msmfai/marios-mask/releases/download/beta-v1.8.0/MariosMaskBuilder-linux-x86_64.tar.gz) |
+| Mac (Apple Silicon) | [MariosMaskBuilder-macos-apple-silicon.zip](https://github.com/msmfai/marios-mask/releases/download/beta-v1.8.0/MariosMaskBuilder-macos-apple-silicon.zip) |
+| Mac (Intel) | [MariosMaskBuilder-macos-intel.zip](https://github.com/msmfai/marios-mask/releases/download/beta-v1.8.0/MariosMaskBuilder-macos-intel.zip) |
+| Windows (x86_64) | [MariosMaskBuilder-windows-x86_64.zip](https://github.com/msmfai/marios-mask/releases/download/beta-v1.8.0/MariosMaskBuilder-windows-x86_64.zip) |
+| Standalone browser builder | [MariosMaskBuilder-web.html](https://github.com/msmfai/marios-mask/releases/download/beta-v1.8.0/MariosMaskBuilder-web.html) |
+
+## What’s new in 1.8.0
 
 - Peach's Castle's mirror now reflects the player, Tatl and held equipment.
 - Buy a Vanish Cap from Toad for a chance at a new perspective.
 - Castle transition doors now place you on the playable side of the destination.
 - Tick Tock Clock now selects its speed from the minute hand when you enter, and its wall pushers move in the correct direction.
-
-## Downloads
-
-Build locally in your browser at https://msmfai.github.io/marios-mask/ or download a builder below. Each builder offers Lite and Prerelease editions at 20 or 30 fps and requires your own supported game ROMs.
-
-- Android: `MariosMaskBuilder-android.apk`
-- Linux: `MariosMaskBuilder-linux-x86_64.tar.gz`
-- Apple Silicon Mac: `MariosMaskBuilder-macos-apple-silicon.zip`
-- Intel Mac: `MariosMaskBuilder-macos-intel.zip`
-- Windows: `MariosMaskBuilder-windows-x86_64.zip`
-- Standalone browser builder: `MariosMaskBuilder-web.html`
 
 ## Validation
 
@@ -25,4 +51,4 @@ The gameplay and memory checks completed during release preparation. The final c
 ## Known issues
 
 - The Prerelease edition can still have game-breaking bugs, especially at 30 fps.
-- A shaking view near the snowman's head has been reported on Project64 (#88). We have not been able to reproduce it.
+- [Report an issue](https://github.com/msmfai/marios-mask/issues/new/choose) with the course or area, mission, character, emulator or hardware, and release version.
