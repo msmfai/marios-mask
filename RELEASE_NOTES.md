@@ -1,33 +1,29 @@
-# Mario's Mask Beta 1.6.0
+# Mario's Mask Beta 1.7.0
 
-Link can explore more of Super Mario 64 with the hookshot, alongside fixes for star reveals, music and the secret slide.
+This release adds a Mushroom Kingdom pause panel and improves imported course interactions and presentation.
 
 ## Changes
 
-- The hookshot works on more natural surfaces, including grass, dirt, sand and snow, as well as climbable walls and hanging ceilings.
-- Hookshotting suitable floating-island undersides can put Link directly onto the ledge. Metal fences support climbing and walking, including the Whomp's Fortress star cage.
-- Fixed missing and off-key notes with SM64 music and instruments, including the star-appears jingle.
-- Fixed the Tower of the Wing Cap star collection and Mario's movement, pose and camera during star reveals.
-- Mario's wing-cap wings flash as the power is about to expire.
-- Beating the Princess's Secret Slide time produces one reward star.
-- Peach's bedroom Toad shop always plays the Zelda shop music, regardless of music preferences.
+- Added a Mushroom Kingdom pause panel in SM64 courses, with star progress and an Exit Course option.
+- Mario consumes bottled potions immediately and releases bottled contents without the drinking animation.
+- Improved first-person equipment presentation for Link.
+- Added Toad shop vocal reactions.
+- Improved shell movement, lava riding, sounds and visual effects.
+- Corrected imported collision handling, platform button rotation, pole visibility, door timing, enemy interactions and Mario animation handling.
+- Improved incremental builds and asset import caching.
 
-## Get the game
+Coins retain their rupee pickup sound. Performance limitations remain under investigation.
 
-Use the [web patcher](https://msmfai.github.io/marios-mask/) or a downloadable builder with your own ROMs. All processing happens locally on your device.
+## Downloads
 
-Bring your own NTSC Nintendo 64 ROMs for Super Mario 64, Majora's Mask, and Ocarina of Time (any NTSC revision of Ocarina of Time).
+Build locally at https://msmfai.github.io/marios-mask/ or download a builder below. Each offers Lite and Prerelease editions at 20 or 30 fps and requires your own supported game ROMs.
 
-| Platform | Asset |
-|---|---|
-| Browser / offline HTML | `MariosMaskBuilder-web.html` |
-| Windows | `MariosMaskBuilder-windows-x86_64.zip` |
-| Mac with Apple Silicon | `MariosMaskBuilder-macos-apple-silicon.zip` |
-| Intel Mac | `MariosMaskBuilder-macos-intel.zip` |
-| Linux | `MariosMaskBuilder-linux-x86_64.tar.gz` |
-| Android | `MariosMaskBuilder-android.apk` |
-
-Every builder offers Lite and Prerelease at 20 and 30 fps.
+- Android: `MariosMaskBuilder-android.apk`
+- Linux: `MariosMaskBuilder-linux-x86_64.tar.gz`
+- Apple Silicon macOS: `MariosMaskBuilder-macos-apple-silicon.zip`
+- Intel macOS: `MariosMaskBuilder-macos-intel.zip`
+- Windows: `MariosMaskBuilder-windows-x86_64.zip`
+- Offline browser: `MariosMaskBuilder-web.html`
 
 ## Known issues
 
