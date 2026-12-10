@@ -5,7 +5,7 @@ mod. The Prerelease edition includes Termina, Peach’s Castle, all 15 main SM64
 courses, secret stages and the 120-star hunt. Play as Mario, Link, Deku Link,
 Goron Link or Zora Link.
 
-![Link collecting a star in Lethal Lava Land](https://raw.githubusercontent.com/msmfai/marios-mask/main/site/readme-screenshots/link-lethal-lava-land.png)
+<img src="https://raw.githubusercontent.com/msmfai/marios-mask/main/site/readme-screenshots/link-lethal-lava-land.png" alt="Link collecting a star in Lethal Lava Land" width="720">
 
 ## Start playing
 
@@ -44,6 +44,24 @@ Use the browser link above or choose a standalone package:
 - Buy a Vanish Cap from Toad for a chance at a new perspective.
 - Castle transition doors now place you on the playable side of the destination.
 - Tick Tock Clock now selects its speed from the minute hand when you enter, and its wall pushers move in the correct direction.
+
+## Roadmap
+
+The planned order is:
+
+1. **SM64 accuracy.** Make the imported Super Mario 64 gameplay behave exactly as
+   it did in the original engine.
+2. **30 fps on real consoles.** Optimize the engine for 30 fps on original
+   Nintendo 64 hardware.
+3. **Mario’s Mask Deluxe.** Add new content and a new storyline.
+
+The 30 fps optimization work will also be the basis for separate releases:
+
+- **A ROM-hack development kit** for making hacks with content from both games.
+- **An optimized Majora’s Mask ROM**, plus **arbitrary frame-rate support for
+  the PC port**.
+
+These are planned milestones, not features included in the current release.
 
 ## Validation
 
