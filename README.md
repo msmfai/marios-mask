@@ -1,10 +1,8 @@
 # Mario's Mask
 
-**Play Majora’s Mask as Mario. Explore Super Mario 64 as Link. Bring both adventures together.**
-
-Mario’s Mask is a Nintendo 64 ROM mod that connects Termina and the Mushroom
-Kingdom. Take Mario’s jumps, momentum and attacks into Majora’s Mask—or enter
-Peach’s Castle as Link and bring Zelda’s forms and equipment into Super Mario 64.
+Mario’s Mask combines Majora’s Mask and Super Mario 64 in one Nintendo 64 ROM
+mod. You can play as Mario in Termina, or as Link, Deku Link, Goron Link and
+Zora Link in the SM64 courses.
 
 **[Build in your browser →](https://msmfai.github.io/marios-mask/)** ·
 **[Download a builder](https://github.com/msmfai/marios-mask/releases/latest)** ·
@@ -12,9 +10,11 @@ Peach’s Castle as Link and bring Zelda’s forms and equipment into Super Mari
 
 Your game files are processed locally. They are never uploaded.
 
-![Mario in Termina, on Great Bay Coast](site/hero.png)
+| Mario in Majora’s Mask | Link in Super Mario 64 |
+|---|---|
+| ![Mario on Great Bay Coast](site/hero.png) | ![Link collecting a star in Lethal Lava Land](site/readme-screenshots/link-lethal-lava-land.png) |
 
-## Choose your adventure
+## Editions
 
 Every builder offers both editions. **Choose Prerelease for the combined adventure.**
 
@@ -29,7 +29,7 @@ separate download or an experimental release to play it.
 Both editions offer **20 fps**, recommended for real N64 hardware, and an
 experimental **30 fps** option.
 
-## The Mushroom Kingdom, with Zelda’s possibilities
+## Super Mario 64 courses
 
 The Prerelease opens Peach’s Castle and the world beyond its paintings. Explore
 Bob-omb Battlefield, climb Whomp’s Fortress, dive into Jolly Roger Bay and work
@@ -48,14 +48,16 @@ Deku, Goron and Zora bring different ways to approach the same spaces.
 - **Mix the soundtracks.** Select music and instrument settings independently,
   combining the sounds of the two games.
 
-![Peach’s Castle, the gateway to the SM64 courses](https://github.com/msmfai/marios-mask/releases/download/v0.9.0/peaches-castle.png)
+| Link in Whomp’s Fortress | Zora Link in Jolly Roger Bay |
+|---|---|
+| ![Link at the tower in Whomp’s Fortress](site/readme-screenshots/link-whomps-fortress.png) | ![Zora Link swimming beside the ship in Jolly Roger Bay](site/readme-screenshots/zora-jolly-roger-bay.png) |
 
 The full-world integration is a work in progress. Imported objects, interactions,
 cameras and scripted sequences may still behave differently from the original.
 Please include the course, mission, character and release version when reporting
 something that feels wrong.
 
-## Termina, with Mario’s movement
+## Mario in Majora’s Mask
 
 Majora’s Mask’s story, three-day cycle, quests, dungeons and characters remain.
 The Brother’s Mask lets you experience them with Mario’s movement, attacks,
