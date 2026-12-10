@@ -1,56 +1,92 @@
 # Mario's Mask
 
-> [!IMPORTANT]
-> ### Compile the latest release in your browser
-> **[Open the Mario's Mask web patcher →](https://msmfai.github.io/marios-mask/)**
->
-> This is the web version of the official patcher. Choose your legally obtained
-> ROMs and it will build the latest Mario's Mask release locally in your browser,
-> ready to download. Your ROMs are never uploaded.
+**Play Majora’s Mask as Mario. Explore Super Mario 64 as Link. Bring both adventures together.**
 
-**Play *Majora's Mask* as Mario.**
+Mario’s Mask is a Nintendo 64 ROM mod that connects Termina and the Mushroom
+Kingdom. Take Mario’s jumps, momentum and attacks into Majora’s Mask—or enter
+Peach’s Castle as Link and bring Zelda’s forms and equipment into Super Mario 64.
 
-![Mario waving on Great Bay Coast](site/hero.png)
+**[Build in your browser →](https://msmfai.github.io/marios-mask/)** ·
+**[Download a builder](https://github.com/msmfai/marios-mask/releases/latest)** ·
+**[Report a bug](https://github.com/msmfai/marios-mask/issues/new/choose)**
 
-Mario's Mask brings Mario's movement, attacks, voice, animations, and playful
-physics from *Super Mario 64* into the world and adventure of *Majora's Mask*.
-Termina, its story, three-day cycle, quests, dungeons, and characters remain at
-the heart of the game—you explore them with a very different hero.
+Your game files are processed locally. They are never uploaded.
 
-**[Download the standalone builder](https://github.com/msmfai/marios-mask/releases/latest)**
+![Mario in Termina, on Great Bay Coast](site/hero.png)
 
-## Find the Brother's Mask
+## Choose your adventure
 
-Find the mysterious stone door inside the Clock Tower. Its face wobbles as you
-approach.
+Every builder offers both editions. **Choose Prerelease for the combined adventure.**
 
-![The mysterious stone door wobbling](https://github.com/msmfai/marios-mask/releases/download/v0.9.0/brothers-mask-stone-door-wobble.png)
+| Edition | What you can play |
+|---|---|
+| **Prerelease** | Majora’s Mask plus Peach’s Castle, all 15 main Super Mario 64 courses, secret stages and the 120-star hunt. Play across the two worlds as Mario, Link and Zelda’s transformations. This edition is still being playtested; expect bugs. |
+| **Lite** | Mario in Termina: Majora’s Mask with Mario’s movement and abilities. Peach’s Castle stays shut and there are no SM64 stars. |
 
-![Beyond the mysterious door](https://github.com/msmfai/marios-mask/releases/download/v0.9.0/peaches-castle.png)
+“Prerelease” is an edition you select inside the builder. You do not need a
+separate download or an experimental release to play it.
 
-![The Brother's Mask in the inventory](site/readme-screenshots/brothers-mask-inventory.png)
+Both editions offer **20 fps**, recommended for real N64 hardware, and an
+experimental **30 fps** option.
 
-With fresh save data, File 1 is named `Link` and begins on Day 1 just after the
-opening tutorial. File 2 begins a completely new game. The prepared file is
-included for convenience—you can still play the introduction whenever you want.
+## The Mushroom Kingdom, with Zelda’s possibilities
 
-## Move through Termina like Mario
+The Prerelease opens Peach’s Castle and the world beyond its paintings. Explore
+Bob-omb Battlefield, climb Whomp’s Fortress, dive into Jolly Roger Bay and work
+your way through the main courses, Bowser stages and secret levels.
 
-Mario can run, punch, kick, crouch, crawl, swim, climb ledges, long-jump,
-side-flip, triple-jump, wall-jump, and ground-pound. His momentum, aerial
-control, rebounds, falls, voice, and animation make familiar places feel new and
-open unexpected routes through them.
+Collect stars, unlock castle doors, discover cap courses and tackle the original
+missions with a choice of characters. Mario brings his familiar movement; Link,
+Deku, Goron and Zora bring different ways to approach the same spaces.
 
-Movement is adapted to *Majora's Mask* rather than pasted into it unchanged.
-Mario respects the world's walls, floors, voids, water, hazards, moving actors,
-and scene transitions while retaining the expressive movement that defines
-*Super Mario 64*.
+- **Find new routes with Zelda’s equipment.** Hookshot across gaps and climb
+  suitable fences and ledges to approach familiar challenges differently.
+- **Use Mario’s power-ups.** Wing, Metal and Vanish Caps add their own traversal
+  possibilities. Visit Toad’s shop in Peach’s Castle for supplies.
+- **Keep track of the star hunt.** The Mushroom Kingdom pause panel shows course
+  and star progress and lets you exit a course back to the castle.
+- **Mix the soundtracks.** Select music and instrument settings independently,
+  combining the sounds of the two games.
+
+![Peach’s Castle, the gateway to the SM64 courses](https://github.com/msmfai/marios-mask/releases/download/v0.9.0/peaches-castle.png)
+
+The full-world integration is a work in progress. Imported objects, interactions,
+cameras and scripted sequences may still behave differently from the original.
+Please include the course, mission, character and release version when reporting
+something that feels wrong.
+
+## Termina, with Mario’s movement
+
+Majora’s Mask’s story, three-day cycle, quests, dungeons and characters remain.
+The Brother’s Mask lets you experience them with Mario’s movement, attacks,
+voice and animations.
+
+Run, punch, kick, crouch, crawl, swim, climb ledges, long-jump, side-flip,
+triple-jump, wall-jump and ground-pound. Use momentum and aerial control to find
+new routes through familiar places.
+
+Mario can use adapted items, talk to characters, open doors and chests, carry
+and throw objects, play songs and take part in the adventure’s encounters.
+His interactions with Termina’s enemies and bosses translate hits, rebounds,
+damage and other reactions into Mario’s moveset.
 
 ![Mario swimming underwater](site/readme-screenshots/mario-swimming.png)
 
-Mario's camera has three zoom levels, including a close native-style view. His
-magic ability opens up exaggerated movement, wall climbing, and the strength to
-move or break heavy obstacles.
+## Find the Brother’s Mask
+
+Start in Clock Town and look for the mysterious stone door inside the Clock
+Tower. Its face wobbles as you approach. Beyond it lies the connection to
+Peach’s Castle and the Brother’s Mask.
+
+![The mysterious stone door wobbling](https://github.com/msmfai/marios-mask/releases/download/v0.9.0/brothers-mask-stone-door-wobble.png)
+
+![The Brother’s Mask in the inventory](site/readme-screenshots/brothers-mask-inventory.png)
+
+With fresh save data, File 1 is named `Link` and begins on Day 1 just after the
+opening tutorial. File 2 begins a completely new game. The prepared file is
+included for convenience; you can still play the introduction whenever you want.
+
+## Controls and game modes
 
 ### Mario controls
 
@@ -79,133 +115,80 @@ Choose a game mode when you build your ROM:
 - **Classic**: Enhanced Mode on D-Up. Firing Mario from the Bow costs 1 arrow.
 - **Challenge**: coming soon.
 
-## Discover a classic power-up
+## Music and instruments
 
-A classic power-up is hidden somewhere in Termina. Its movement, appearance,
-music, and timer follow Mario across the places where its power remains active.
+Signs beyond the Clock Tower’s mysterious door teach two songs. One changes
+between Majora’s Mask music and mapped Super Mario 64 compositions; the other
+changes the instrument palette. The settings are independent and saved, giving
+you four soundtrack combinations.
 
-Mario can also glide with a carried Cucco, climb the Great Bay Turtle's shell,
-deflect attacks with a punch, and find other traversal routes designed around
-his abilities.
-
-## Change the music
-
-Signs beyond the mysterious door teach two secret songs. One switches between
-*Majora's Mask* music and mapped *Super Mario 64* compositions. The other
-switches the instrument palette. The settings are independent, giving each save
-file four persistent soundtrack configurations.
-
-Mario's Mask uses a mixture of hand-authored arrangements and automatic instrument
-conversions. More arrangements will be refined as development continues.
-
-## Fight the creatures of Majora's Mask
-
-Mario has specific interaction logic for the full catalogue of enemies and
-bosses. They keep their original attack patterns and hitboxes, while Mario
-responds with appropriate stomps, rebounds, punches, knockback, damage,
-invulnerability, grabs, burning, freezing, or other Mario-style behavior.
-
-![Mario caught in Dinolfos fire breath](https://github.com/msmfai/marios-mask/releases/download/v0.8.0/fire-breath.png)
-
-Fire can send Mario running with smoke trailing behind him. Ice traps him in a
-block. Underwater, air drains his health and surfacing restores it a little at a
-time. When Mario loses his last heart, his own defeat sequence replaces Link's.
-
-This is still a beta, so unusual encounters and scripted fights may need more
-play-testing.
-
-## Use the world and its items
-
-Mario can open Termina's doors, talk to its characters, collect rewards, activate
-switches, open chests, pick up and throw objects, and carry creatures such as
-Cuccos. Handle-operated and automatic doors preserve their different behavior
-while using Mario-appropriate movement.
-
-![Mario using a bomb](site/readme-screenshots/mario-bomb.png)
-
-Usable items are adapted to Mario's controls. Bombs and other throwables can be
-carried and thrown. The bow and Hookshot fire in the direction Mario faces, with
-a deliberately physical recoil. Native item sounds remain alongside Mario's
-reactions.
-
-Mario can play songs and participate in the conversations and quest systems
-needed to continue the adventure. Where the original game expects Link's form,
-the mod aims to provide a Mario-compatible route without changing how ordinary
-Link plays.
+The soundtrack uses both hand-authored arrangements and automatic instrument
+conversions. Arrangements continue to be refined.
 
 ## Build your game
 
-Bring your own USA Nintendo 64 versions of *Super Mario 64* and *Majora's Mask*,
-plus any NTSC Nintendo 64 revision of *Ocarina of Time*. The builder combines
-them locally on your computer.
+You need your own Nintendo 64 ROMs of all three games:
 
-The simplest option is the **[browser builder](https://msmfai.github.io/marios-mask/)**.
-Choose your three ROMs, an edition and a frame rate, then build and download the
-patched ROM. The files never leave your device.
+| Game | Supported input |
+|---|---|
+| Super Mario 64 | NTSC-USA |
+| Majora’s Mask | NTSC-USA |
+| Ocarina of Time | NTSC revision 1.0, 1.1 or 1.2 |
 
-- **Lite** is Mario in Termina: the contained, stable game. Peach's Castle
-  stays shut and there are no stars.
-- **Prerelease** adds the whole Super Mario 64 game through Peach's Castle. It
-  is a playtest build: expect bugs.
-- **20 fps** is recommended on a real N64. **30 fps** is experimental.
+1. **[Open the browser builder](https://msmfai.github.io/marios-mask/)** or
+   [download a standalone builder](https://github.com/msmfai/marios-mask/releases/latest).
+2. Select your three ROMs.
+3. Choose **Prerelease** for both worlds, or **Lite** for Mario in Termina.
+4. Choose a frame rate, game mode and Mario’s appearance, then build your ROM.
+5. Open the resulting `Marios-Mask.z64` in an N64 emulator or use a compatible flash cart.
 
-Alternatively, use the standalone builder:
+Raw `.z64`, `.v64` and `.n64` files are supported, as are `.zip` and `.gz`
+archives. All processing stays on your device.
 
-1. [Open the latest release](https://github.com/msmfai/marios-mask/releases/latest).
-2. Under **Assets**, download **MariosMaskBuilder** for Windows, macOS, Linux,
-   or Android.
-3. Extract it and open **MariosMaskBuilder**.
-4. Choose all three game files, an edition, a frame rate and where to save the
-   result.
-5. Click **Build Mario's Mask**.
-6. Open the new `Marios-Mask.z64` in an N64 emulator or flash cart.
+### Standalone builders
 
-Raw `.z64`, `.v64`, and `.n64` files work, as do `.zip` and `.gz` archives.
+Download the package for your device from the
+[latest release’s Assets](https://github.com/msmfai/marios-mask/releases/latest):
 
-For an offline copy of the browser interface, download
-`MariosMaskBuilder-web.html` from the latest release and open it directly.
+| Platform | Package |
+|---|---|
+| Windows | `MariosMaskBuilder-windows-x86_64.zip` |
+| macOS — Apple Silicon | `MariosMaskBuilder-macos-apple-silicon.zip` |
+| macOS — Intel | `MariosMaskBuilder-macos-intel.zip` |
+| Linux — x86-64 | `MariosMaskBuilder-linux-x86_64.tar.gz` |
+| Android — 64-bit, Android 8.0+ | `MariosMaskBuilder-android.apk` |
+| Offline browser builder | `MariosMaskBuilder-web.html` |
 
-Having trouble opening the builder?
+Extract the complete desktop archive before opening the builder. On Mac,
+Control-click and choose **Open** if prompted. On Windows, SmartScreen may offer
+**More info → Run anyway**. On Android, allow installation from your browser or
+file manager when prompted, then open **Mario’s Mask Builder**.
 
-- **Android:** Download `MariosMaskBuilder-android.apk`, allow installation from
-  your browser or file manager when Android asks, then open **Mario's Mask
-  Builder**. Android 8.0 or newer on a 64-bit device is required.
-- **Mac:** Control-click it, choose **Open**, then choose **Open** again.
-- **Windows:** Choose **More info**, then **Run anyway** if SmartScreen appears.
-- **Linux:** Extract the whole archive before opening it.
+## Releases and reporting bugs
 
-Found a bug? [Tell us what happened](https://github.com/msmfai/marios-mask/issues/new/choose)
-and keep all three game files private.
+Numbered **Beta** releases are the normal download and the version served by the
+browser builder. Each release page describes its changes and validation.
+**Experimental** releases are separate development snapshots, marked as
+pre-releases on GitHub; they may include changes that have not been playtested.
 
-## About the builder
+The **Prerelease edition** and **experimental release channel** are different
+choices: the normal numbered release already contains the full SM64 edition.
 
-Mario's Mask is free software under [GPL-3.0](LICENSE). This repository contains
-the standalone builder, not a playable game. Its documented
-[three-input recipe format](patcher/recipe/FORMAT.md) builds locally from the
-three files you select. Nintendo-derived content is read from those files; it is
-not embedded in the builder.
+When [reporting a bug](https://github.com/msmfai/marios-mask/issues/new/choose),
+include the release version, edition, frame rate, game mode, character, location
+and emulator or hardware. Steps, screenshots and short videos help. Keep your
+ROM files private.
 
-## Stable and experimental releases
+## About this repository
 
-Mario's Mask is in beta. Releases come in two separate channels:
+This repository contains the builder and public project information, not a
+playable ROM. The [documented recipe format](patcher/recipe/FORMAT.md) combines
+the three game files locally; game content is read from those inputs.
+The builder is free software under [GPL-3.0](LICENSE).
 
-- **Stable** releases (for example `Beta 0.1.0`, tagged `beta-v0.1.0`) are
-  QA'd: each one passes the full gameplay, memory and reconstruction checks
-  before it is published. The latest stable release is the one shown at the top
-  of the Releases page and the one the web builder uses. Start here.
-- **Experimental** releases (tagged `experimental-DATE-COMMIT`) are published as
-  new features land, without testing or QA. They are marked as pre-releases, may
-  be broken in ways a stable release is not, and only the most recent few are
-  kept. Use them to try new features early, and keep save states as you play.
-
-Features, controls and balance may still change between versions. Please
-include the exact release name when reporting a bug.
-
-> [!NOTE]
-> Because the mod changes quickly, the README and release notes are
-> machine-generated directly from the code to ensure they stay up to date.
->
-> Rest assured, this is a human-led project.
+Mario’s Mask is a human-led project. Documentation is maintained with AI
+assistance and may lag behind changes; the latest release notes describe what
+shipped in that version.
 
 ## A request for video creators
 
