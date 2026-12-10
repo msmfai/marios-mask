@@ -49,6 +49,15 @@ EXPECTED_RECIPE_SHA256 = {
     "prerelease-30": "3838eb9af591c3de529bb800764f0b936db5d7ed8874ca4a7a1299282294fbd2",
 }
 REVIEWED_MEDIA_SHA256 = {
+    "site/readme-screenshots/link-lethal-lava-land.png": (
+        "ae42f95a231a8baa4217418ed19c60104cd5d7cb56e3ccfbd49907da457b0f10",
+    ),
+    "site/readme-screenshots/link-whomps-fortress.png": (
+        "f0ee2e3a313a09354c8d2636ea77fac6d1c8e3964621b9f1d7d67d51c54f72c0",
+    ),
+    "site/readme-screenshots/zora-jolly-roger-bay.png": (
+        "61de7cadd93e3d390de242edf551da3dafe9af320186b10047e8ad0db20806e1",
+    ),
     "assets/juno-logo.png": (
         "771286cb1173c678d0d6cbaac45653e66d732c92cbc66bb977c8850c6b1e2c95",
     ),

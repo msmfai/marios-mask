@@ -32,3 +32,21 @@ itself, decide copyright ownership or grant rights in user-supplied games.
 The Rust builder and project documentation are released under GPL-3.0-only.
 Third-party Rust dependencies retain the licenses recorded by their projects
 and locked versions.
+
+## Gameplay screenshots
+
+The README's Link and Zora screenshots are frames from a December 2026 community
+playtest recording. They show actual gameplay; no generated imagery is used.
+Only the black capture borders were cropped, and the frames were resized to
+960 pixels wide. Captions identify the visible form and course. These are
+presentation images, not evidence of the current release's validation.
+
+Source recording SHA-256: `945c675376350afe57ce5b71864e5a0650c452f23fa5e917965be01c8f40a6c8`.
+
+| Image | Elapsed time |
+|---|---|
+| `link-lethal-lava-land.png` | 34:18 |
+| `link-whomps-fortress.png` | 05:30 |
+| `zora-jolly-roger-bay.png` | 08:42 |
+
+Published image hashes are pinned in `tools/release_audit.py`.
