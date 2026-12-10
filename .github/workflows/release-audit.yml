@@ -5,6 +5,15 @@ on:
   pull_request:
 
 jobs:
+  github-page-layout:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test GitHub page lint rules
+        run: python3 tools/test_check_github_pages.py
+      - name: Check README and release-page layout
+        run: python3 tools/check_github_pages.py
+
   android-release-source:
     runs-on: ubuntu-24.04
     steps:

@@ -12,7 +12,7 @@ Your game files are processed locally. They are never uploaded.
 
 | Mario in Majora’s Mask | Link in Super Mario 64 |
 |---|---|
-| ![Mario on Great Bay Coast](site/hero.png) | ![Link collecting a star in Lethal Lava Land](site/readme-screenshots/link-lethal-lava-land.png) |
+| <img src="site/hero.png" alt="Mario on Great Bay Coast" width="360"> | <img src="site/readme-screenshots/link-lethal-lava-land.png" alt="Link collecting a star in Lethal Lava Land" width="360"> |
 
 ## Editions
 
@@ -50,7 +50,7 @@ Deku, Goron and Zora bring different ways to approach the same spaces.
 
 | Link in Whomp’s Fortress | Zora Link in Jolly Roger Bay |
 |---|---|
-| ![Link at the tower in Whomp’s Fortress](site/readme-screenshots/link-whomps-fortress.png) | ![Zora Link swimming beside the ship in Jolly Roger Bay](site/readme-screenshots/zora-jolly-roger-bay.png) |
+| <img src="site/readme-screenshots/link-whomps-fortress.png" alt="Link at the tower in Whomp’s Fortress" width="360"> | <img src="site/readme-screenshots/zora-jolly-roger-bay.png" alt="Zora Link swimming beside the ship in Jolly Roger Bay" width="360"> |
 
 The full-world integration is a work in progress. Imported objects, interactions,
 cameras and scripted sequences may still behave differently from the original.
@@ -72,7 +72,7 @@ and throw objects, play songs and take part in the adventure’s encounters.
 His interactions with Termina’s enemies and bosses translate hits, rebounds,
 damage and other reactions into Mario’s moveset.
 
-![Mario swimming underwater](site/readme-screenshots/mario-swimming.png)
+<img src="site/readme-screenshots/mario-swimming.png" alt="Mario swimming underwater" width="720">
 
 ## Find the Brother’s Mask
 
@@ -80,9 +80,9 @@ Start in Clock Town and look for the mysterious stone door inside the Clock
 Tower. Its face wobbles as you approach. Beyond it lies the connection to
 Peach’s Castle and the Brother’s Mask.
 
-![The mysterious stone door wobbling](https://github.com/msmfai/marios-mask/releases/download/v0.9.0/brothers-mask-stone-door-wobble.png)
+<img src="https://github.com/msmfai/marios-mask/releases/download/v0.9.0/brothers-mask-stone-door-wobble.png" alt="The mysterious stone door wobbling" width="720">
 
-![The Brother’s Mask in the inventory](site/readme-screenshots/brothers-mask-inventory.png)
+<img src="site/readme-screenshots/brothers-mask-inventory.png" alt="The Brother’s Mask in the inventory" width="720">
 
 With fresh save data, File 1 is named `Link` and begins on Day 1 just after the
 opening tutorial. File 2 begins a completely new game. The prepared file is
@@ -165,6 +165,24 @@ Extract the complete desktop archive before opening the builder. On Mac,
 Control-click and choose **Open** if prompted. On Windows, SmartScreen may offer
 **More info → Run anyway**. On Android, allow installation from your browser or
 file manager when prompted, then open **Mario’s Mask Builder**.
+
+## Roadmap
+
+The planned order is:
+
+1. **SM64 accuracy.** Make the imported Super Mario 64 gameplay behave exactly as
+   it did in the original engine.
+2. **30 fps on real consoles.** Optimize the engine for 30 fps on original
+   Nintendo 64 hardware.
+3. **Mario’s Mask Deluxe.** Add new content and a new storyline.
+
+The 30 fps optimization work will also be the basis for separate releases:
+
+- **A ROM-hack development kit** for making hacks with content from both games.
+- **An optimized Majora’s Mask ROM**, plus **arbitrary frame-rate support for
+  the PC port**.
+
+These are planned milestones, not features included in the current release.
 
 ## Releases and reporting bugs
 
