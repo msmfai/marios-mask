@@ -1,29 +1,26 @@
-# Mario's Mask Beta 1.7.0
-
-This release adds a Mushroom Kingdom pause panel and improves imported course interactions and presentation.
+# Mario's Mask Beta 1.8.0
 
 ## Changes
 
-- Added a Mushroom Kingdom pause panel in SM64 courses, with star progress and an Exit Course option.
-- Mario consumes bottled potions immediately and releases bottled contents without the drinking animation.
-- Improved first-person equipment presentation for Link.
-- Added Toad shop vocal reactions.
-- Improved shell movement, lava riding, sounds and visual effects.
-- Corrected imported collision handling, platform button rotation, pole visibility, door timing, enemy interactions and Mario animation handling.
-- Improved incremental builds and asset import caching.
-
-Coins retain their rupee pickup sound. Performance limitations remain under investigation.
+- Peach's Castle's mirror now reflects the player, Tatl and held equipment.
+- Buy a Vanish Cap from Toad for a chance at a new perspective.
+- Castle transition doors now place you on the playable side of the destination.
+- Tick Tock Clock now selects its speed from the minute hand when you enter, and its wall pushers move in the correct direction.
 
 ## Downloads
 
-Build locally at https://msmfai.github.io/marios-mask/ or download a builder below. Each offers Lite and Prerelease editions at 20 or 30 fps and requires your own supported game ROMs.
+Build locally in your browser at https://msmfai.github.io/marios-mask/ or download a builder below. Each builder offers Lite and Prerelease editions at 20 or 30 fps and requires your own supported game ROMs.
 
 - Android: `MariosMaskBuilder-android.apk`
 - Linux: `MariosMaskBuilder-linux-x86_64.tar.gz`
-- Apple Silicon macOS: `MariosMaskBuilder-macos-apple-silicon.zip`
-- Intel macOS: `MariosMaskBuilder-macos-intel.zip`
+- Apple Silicon Mac: `MariosMaskBuilder-macos-apple-silicon.zip`
+- Intel Mac: `MariosMaskBuilder-macos-intel.zip`
 - Windows: `MariosMaskBuilder-windows-x86_64.zip`
-- Offline browser: `MariosMaskBuilder-web.html`
+- Standalone browser builder: `MariosMaskBuilder-web.html`
+
+## Validation
+
+The gameplay and memory checks completed during release preparation. The final correction was manually verified, including persistence after restarting; those broader suites were not repeated after that correction. All four final release variants were built and boot-checked. Builder reconstruction and package checks verify the distributed output against the release ROMs.
 
 ## Known issues
 
