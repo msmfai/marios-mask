@@ -1,10 +1,11 @@
 # Mario's Mask Beta 1.8.0
 
-**Play Majora’s Mask as Mario. Explore Super Mario 64 as Link.**
+Mario’s Mask combines Majora’s Mask and Super Mario 64 in one Nintendo 64 ROM
+mod. The Prerelease edition includes Termina, Peach’s Castle, all 15 main SM64
+courses, secret stages and the 120-star hunt. Play as Mario, Link, Deku Link,
+Goron Link or Zora Link.
 
-The Prerelease edition brings the two adventures together: Termina, Peach’s Castle,
-all 15 main SM64 courses, secret stages and the 120-star hunt. Bring Zelda’s forms
-and equipment into familiar courses, or take Mario’s movement through Majora’s Mask.
+![Link collecting a star in Lethal Lava Land](https://raw.githubusercontent.com/msmfai/marios-mask/main/site/readme-screenshots/link-lethal-lava-land.png)
 
 ## Start playing
 
