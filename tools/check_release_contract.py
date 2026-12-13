@@ -46,6 +46,7 @@ def main() -> int:
         "marios-mask-builder",
     )
     notes = (ROOT / "RELEASE_NOTES.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     report = (ROOT / "patcher/recipe/REPORT.md").read_text(encoding="utf-8")
     library = (ROOT / "patcher/src/lib.rs").read_text(encoding="utf-8")
     android_build = (ROOT / "android/app/build.gradle").read_text(encoding="utf-8")
@@ -94,7 +95,8 @@ def main() -> int:
         "(for the update check)",
     )
     android_asset = "MariosMaskBuilder-android.apk"
-    require(android_asset in notes, "release notes omit the Android APK")
+    # Release notes list only what changed; the downloads are in the README.
+    require(android_asset in readme, "README omits the Android APK")
     require(android_asset in release_workflow, "tag workflow omits the Android APK")
     require(android_asset in android_workflow, "Android workflow uses the wrong asset name")
     require(stable["assets"].get("android") == android_asset, "site Android asset disagrees")
