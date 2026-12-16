@@ -1,21 +1,19 @@
-# Mario's Mask Beta 1.11.0
+# Mario's Mask Beta 1.12.0
 
 ## Changes
 
-### Exploring the courses
+### Performance
 
-- Swimming through the tunnel to Bowser’s submarine in Dire, Dire Docks now keeps the camera and movement continuous across the area boundary.
-- Mario stays on top of moving poles as they travel.
-- Solving the treasure chest puzzle inside the sunken ship in Jolly Roger Bay now drains the water.
-- Link and his transformations can push the metal boxes in Wet-Dry World.
-- Collected coins and defeated enemies stay cleared when you visit the igloo and return to Snowman’s Land.
-- Fixed false crushing at the edge of the rising grate in Bowser in the Fire Sea. Climbable fences also preserve the original collision direction around the lift.
-- The course music keeps its place when you approach or leave sleeping Piranha Plants.
+- Reduced the work the game does each frame to check collisions and update enemies, moving platforms and particles. Busy areas can still dip below 30 fps.
 
-### Mario and the ending
+### Link in Super Mario 64 courses
 
-- Mario is visible during Peach’s opening dialogue. His moustache and sideburns now match his hair more closely.
-- The camera follows Mario after he collects the Grand Star, and his shadow follows him across the castle grounds.
-- Restored the credits and hid the gameplay HUD during the sequence. Tatl takes the final flyover.
-- The castle grounds use their normal outdoor sound during the ending and after the credits.
-- Fixed the return to Peach after the credits, including the abrupt repositioning, brief timer and black sky. Peach now rests in a neutral pose.
+- The Hookshot now catches on selected materials, including metal mesh, wooden fences, rope and vines. Ordinary stone walls and platforms no longer pull Link across gaps.
+- Link can climb walls that accept the Hookshot. He can still grab ordinary ledges by jumping to them.
+- Hooking a door pulls Link to it without starting a climb. Press A to open it.
+- Fixed shots passing through fences to targets behind them and pulls from below that could snap Link onto the top of a grate.
+- Link now grabs a nearby rail or ledge after a pull and takes a climbing grip when the top is out of reach.
+
+### Tall, Tall Mountain
+
+- Restored the Power Star in the monkey cage to its original size.
