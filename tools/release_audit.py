@@ -43,10 +43,10 @@ RECIPES = {
     "prerelease-30": "patcher/recipe/prerelease-30.mmrecipe",
 }
 EXPECTED_RECIPE_SHA256 = {
-    "lite-20": "966b0fab9f8cf5d38d38a14a4096e437476b4f88a31c1d242e099a7b29369623",
-    "lite-30": "18f0eae189c20bf43fa11ae7fc7b54d0a2ee807ae54605dd1a5d734c8246072a",
-    "prerelease-20": "122a1d9f9e5297e72946494ecc1c8e0ea808cc385bd06cbb6572ff562ca0db05",
-    "prerelease-30": "ca97b07a18afc7d32e75dd80feb8d7c3c4274030dd233323c84504635805889a",
+    "lite-20": "c000578930b19b1f8891b85e19e926b872bdf52568cd4df9e5b5e01f5c4c9e1e",
+    "lite-30": "1fae2c21ccb5588caaaeac96ad250f20e341c07389b1def2d0e415bcda08d7d2",
+    "prerelease-20": "84aeb224e02a64980e27078bf3dfecf8394e36c2f70edd80dbf9a74c34c46cef",
+    "prerelease-30": "a02dbec34a51c282f346af0c951bf58939a5d378008f1b0db4b63b53ae7ae1ac",
 }
 REVIEWED_MEDIA_SHA256 = {
     "site/readme-screenshots/link-lethal-lava-land.png": (
