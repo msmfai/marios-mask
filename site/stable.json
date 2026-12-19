@@ -1,6 +1,6 @@
 {
-  "version": "1.12.1",
-  "tag": "beta-v1.12.1",
+  "version": "1.13.0",
+  "tag": "beta-v1.13.0",
   "repository": "msmfai/marios-mask",
   "assets": {
     "windows": "MariosMaskBuilder-windows-x86_64.zip",
