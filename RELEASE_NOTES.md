@@ -1,19 +1,17 @@
-# Mario's Mask Beta 1.12.1
+# Mario's Mask Beta 1.13.0
+
+## Ocarina
+
+- Once you have Mario’s Mask, open Quest Status to hear and practice Mushroom Melodies and Borrowed Voices. Practicing keeps your music settings intact.
+- Mushroom Melodies switches between Mario’s music and Termina’s. Borrowed Voices changes the instruments while keeping the tune.
+- The signs outside Peach’s Castle and the song staff now use the same notation. Hold Z for red notes and push the stick all the way in the direction of a pointed note.
 
 ## Mario
 
-- Mario stays within the outer limits of Super Mario 64 courses, including when fired from a cannon. He can still cross gaps inside a course.
-- Fixed a freeze when playing the Inverted Song of Time as Mario. Skipping the cutscene now frees its particle effects too.
-- Fixed graphics state left behind by Vanish Mario, the music box and the bow. This protects the clocks in the Song of Double Time cutscene.
+- Press A while riding an arrow to jump off with Mario’s second-jump shout as the arrow whistles away. With the Wing Cap, Mario takes flight.
+- Improved lighting on Mario’s held equipment and made his sound effects available across Termina.
 
-## Link
+## Super Mario 64 courses
 
-- Link, Goron Link and Zora Link can throw Bowser into the bombs after the outer platforms fall in Bowser in the Sky. Dropping Bowser still sets him down.
-- Grabbing Bowser during his opening walk no longer prevents the Grand Star from appearing.
-- Deku Link can glide farther after a fast, low cannon shot. Ordinary flower launches keep their usual range.
-- Link no longer spins while talking to Mips in his arms.
-
-## Castle and custom starts
-
-- The peacock in the castle basement turns away from the pool walls instead of getting stuck against the ceiling.
-- Fixed missing or incorrectly sized magic meters when starting from a custom profile, including starts with a Mario cap already equipped.
+- Red coins, secrets and timed blue coins keep their progress when you move between areas during the same course visit.
+- Fixed duplicate coin drops from regrown Piranha Plants and from enemies and boxes that reappeared on area returns.
