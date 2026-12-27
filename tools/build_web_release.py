@@ -47,6 +47,17 @@ def build(output: Path) -> None:
         '        throw new Error("Embedded WASM was not supplied");',
         "generated WASM fallback URL",
     )
+    # Chrome blocks module workers created from a blob on a file:// page.
+    # The standalone worker has the whole loader and WASM in memory, so it
+    # can use the synchronous binding on its own thread without any imports.
+    loader = require_replace(
+        loader, "export function build_marios_mask(", "function build_marios_mask(",
+        "generated patcher export",
+    )
+    loader = require_replace(
+        loader, "export { initSync, __wbg_init as default };", "",
+        "generated initialization exports",
+    )
 
     worker = require_replace(
         worker,
@@ -61,10 +72,10 @@ def build(output: Path) -> None:
         "  const wasmBytes = Uint8Array.from(atob(\""
         + encoded_wasm
         + "\"), (character) => character.charCodeAt(0));\n"
-        "  await __wbg_init(wasmBytes);",
+        "  initSync({module: wasmBytes});",
         "WASM initialization call",
     )
-    worker_source = loader + "\n" + worker
+    worker_source = '"use strict";\n' + loader + "\n" + worker
 
     stable_pattern = re.compile(
         r'const stableVersion = fetch\("stable\.json"\)\n'
@@ -85,7 +96,7 @@ def build(output: Path) -> None:
         "const standaloneWorkerUrl = URL.createObjectURL(\n"
         "  new Blob([standaloneWorkerSource], { type: \"text/javascript\" }),\n"
         ");\n"
-        "const worker = new Worker(standaloneWorkerUrl, { type: \"module\" });"
+        "const worker = new Worker(standaloneWorkerUrl);"
     )
     main = require_replace(
         main,
@@ -148,6 +159,7 @@ def check(path: Path) -> None:
     required = (
         "Marios-Mask-v",
         "standaloneWorkerSource",
+        "new Worker(standaloneWorkerUrl);",
         "marios_mask_builder",
         "Build Mario's Mask",
         "wasm-unsafe-eval",
