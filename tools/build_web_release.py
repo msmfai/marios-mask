@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from html import escape
 import json
 import re
 from pathlib import Path
@@ -21,6 +22,11 @@ def require_replace(document: str, old: str, new: str, label: str) -> str:
     return document.replace(old, new)
 
 
+def version_label(version: str) -> str:
+    channel = "Experimental" if "-experimental." in version else "Beta"
+    return f'<p id="builder-version">{channel} {escape(version)}</p>'
+
+
 def build(output: Path) -> None:
     html = (SITE / "index.html").read_text(encoding="utf-8")
     styles = (SITE / "styles.css").read_text(encoding="utf-8")
@@ -31,12 +37,26 @@ def build(output: Path) -> None:
     loader = (SITE / "pkg/marios_mask_builder.js").read_text(encoding="utf-8")
     wasm = (SITE / "pkg/marios_mask_builder_bg.wasm").read_bytes()
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    html = require_replace(
+        html, '<p id="builder-version"></p>', version_label(version), "version label"
+    )
 
     loader = require_replace(
         loader,
         "        module_or_path = new URL('marios_mask_builder_bg.wasm', import.meta.url);",
         '        throw new Error("Embedded WASM was not supplied");',
         "generated WASM fallback URL",
+    )
+    # Chrome blocks module workers created from a blob on a file:// page.
+    # The standalone worker has the whole loader and WASM in memory, so it
+    # can use the synchronous binding on its own thread without any imports.
+    loader = require_replace(
+        loader, "export function build_marios_mask(", "function build_marios_mask(",
+        "generated patcher export",
+    )
+    loader = require_replace(
+        loader, "export { initSync, __wbg_init as default };", "",
+        "generated initialization exports",
     )
 
     worker = require_replace(
@@ -52,10 +72,10 @@ def build(output: Path) -> None:
         "  const wasmBytes = Uint8Array.from(atob(\""
         + encoded_wasm
         + "\"), (character) => character.charCodeAt(0));\n"
-        "  await __wbg_init(wasmBytes);",
+        "  initSync({module: wasmBytes});",
         "WASM initialization call",
     )
-    worker_source = loader + "\n" + worker
+    worker_source = '"use strict";\n' + loader + "\n" + worker
 
     stable_pattern = re.compile(
         r'const stableVersion = fetch\("stable\.json"\)\n'
@@ -76,7 +96,7 @@ def build(output: Path) -> None:
         "const standaloneWorkerUrl = URL.createObjectURL(\n"
         "  new Blob([standaloneWorkerSource], { type: \"text/javascript\" }),\n"
         ");\n"
-        "const worker = new Worker(standaloneWorkerUrl, { type: \"module\" });"
+        "const worker = new Worker(standaloneWorkerUrl);"
     )
     main = require_replace(
         main,
@@ -132,9 +152,14 @@ def build(output: Path) -> None:
 
 def check(path: Path) -> None:
     document = path.read_text(encoding="utf-8")
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    after_title = document.partition("<h1>Mario's Mask</h1>")[2].lstrip()
+    if document.count('id="builder-version"') != 1 or not after_title.startswith(version_label(version)):
+        raise SystemExit("web release: expected the release version directly below the title")
     required = (
         "Marios-Mask-v",
         "standaloneWorkerSource",
+        "new Worker(standaloneWorkerUrl);",
         "marios_mask_builder",
         "Build Mario's Mask",
         "wasm-unsafe-eval",
