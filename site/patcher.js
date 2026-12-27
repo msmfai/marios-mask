@@ -37,6 +37,13 @@ const stableVersion = fetch("stable.json")
   .then((response) => response.json())
   .then((stable) => stable.version)
   .catch(() => "latest");
+const versionLabel = document.querySelector("#builder-version");
+// The standalone page already has its version, even when opened offline.
+if (!versionLabel.textContent) {
+  stableVersion.then((version) => {
+    if (/^\d+\.\d+\.\d+$/.test(version)) versionLabel.textContent = `Beta ${version}`;
+  });
+}
 const worker = new Worker(new URL("patcher-worker.js", import.meta.url), { type: "module" });
 
 function setStatus(message, error = false) {
@@ -246,8 +253,9 @@ async function checkForUpdate() {
     link.href = url;
     link.rel = "noopener";
     link.textContent = "Download the new builder";
-    banner.append(`Mario's Mask Beta ${feed.version} is out. `, link);
-    document.querySelector("main")?.prepend(banner);
+    versionLabel.textContent = `Beta ${feed.version} available`;
+    banner.append(`You're using Beta ${current}. `, link);
+    versionLabel.after(banner);
   } catch {
     // Offline or no feed: no banner.
   }

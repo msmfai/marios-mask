@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from html import escape
 import json
 import re
 from pathlib import Path
@@ -21,6 +22,11 @@ def require_replace(document: str, old: str, new: str, label: str) -> str:
     return document.replace(old, new)
 
 
+def version_label(version: str) -> str:
+    channel = "Experimental" if "-experimental." in version else "Beta"
+    return f'<p id="builder-version">{channel} {escape(version)}</p>'
+
+
 def build(output: Path) -> None:
     html = (SITE / "index.html").read_text(encoding="utf-8")
     styles = (SITE / "styles.css").read_text(encoding="utf-8")
@@ -31,6 +37,9 @@ def build(output: Path) -> None:
     loader = (SITE / "pkg/marios_mask_builder.js").read_text(encoding="utf-8")
     wasm = (SITE / "pkg/marios_mask_builder_bg.wasm").read_bytes()
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    html = require_replace(
+        html, '<p id="builder-version"></p>', version_label(version), "version label"
+    )
 
     loader = require_replace(
         loader,
@@ -132,6 +141,10 @@ def build(output: Path) -> None:
 
 def check(path: Path) -> None:
     document = path.read_text(encoding="utf-8")
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    after_title = document.partition("<h1>Mario's Mask</h1>")[2].lstrip()
+    if document.count('id="builder-version"') != 1 or not after_title.startswith(version_label(version)):
+        raise SystemExit("web release: expected the release version directly below the title")
     required = (
         "Marios-Mask-v",
         "standaloneWorkerSource",
