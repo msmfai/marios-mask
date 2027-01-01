@@ -24,6 +24,14 @@ class PageLintTests(unittest.TestCase):
     def image(self, src='a.png', width=360):
         return f'<img src="{src}" alt="Gameplay screenshot" width="{width}">'
 
+    def test_full_width_is_for_the_readme_logo_only(self):
+        logo = 'assets/readme/marios-mask.png'
+        (self.root / logo).parent.mkdir(parents=True)
+        self.png(logo, 1000, 1027)
+        self.assertEqual(self.errors(self.image(logo, '100%')), [])
+        self.assertTrue(self.errors(self.image(logo, 720)))
+        self.assertTrue(self.errors(self.image('a.png', '100%')))
+
     def test_matching_ratios_with_different_source_dimensions(self):
         self.assertEqual(self.errors(f'| {self.image()} | {self.image("b.png")} |'), [])
 

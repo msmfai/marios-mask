@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lint GitHub Markdown image layout without network access or third-party packages.
 
-Use 360px images in two-column galleries and 720px standalone images. GitHub
+Use 360px images in two-column galleries and 720px standalone images, except the full-width README logo. GitHub
 scales these down on narrow screens. Keep natural aspect ratios (no height or
 CSS overrides); paired local images must differ in rendered height by <=2px.
 Remote release images in this repository are checked against local assets.
@@ -77,8 +77,10 @@ def lint_document(root: Path, filename: str, text: str) -> list[str]:
             src = attrs.get('src') or ''
             if not (attrs.get('alt') or '').strip():
                 fail(number, 'image needs descriptive alt text')
-            if attrs.get('width') != str(expected_width):
-                fail(number, f'image width must be {expected_width}px for this layout')
+            logo = filename == 'README.md' and not gallery and src == 'assets/readme/marios-mask.png'
+            display_width = '100%' if logo else str(expected_width)
+            if attrs.get('width') != display_width:
+                fail(number, f'image width must be {display_width} for this layout')
             if any(key in attrs for key in ('height', 'style', 'srcset')):
                 fail(number, 'do not override natural aspect ratio or responsive sizing')
             if src == LEGACY_IMAGE:
