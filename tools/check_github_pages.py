@@ -77,7 +77,7 @@ def lint_document(root: Path, filename: str, text: str) -> list[str]:
             src = attrs.get('src') or ''
             if not (attrs.get('alt') or '').strip():
                 fail(number, 'image needs descriptive alt text')
-            logo = filename == 'README.md' and not gallery and src == 'assets/readme/marios-mask.png'
+            logo = filename == 'README.md' and not gallery and src == 'assets/readme/marios-mask-full.png'
             display_width = '100%' if logo else str(expected_width)
             if attrs.get('width') != display_width:
                 fail(number, f'image width must be {display_width} for this layout')

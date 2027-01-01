@@ -49,6 +49,9 @@ EXPECTED_RECIPE_SHA256 = {
     "prerelease-30": "e41d8de7148ae8f7cb91c001606f08739dfb7e9181bb6aecacca619bbeb95bd0",
 }
 REVIEWED_MEDIA_SHA256 = {
+    "assets/readme/marios-mask-full.png": (
+        "dde612ffd8bd36a9d97f1c3b1c2a4016e613f88cc4f531035b22cf2d3619c33f",
+    ),
     "assets/readme/bridge.png": (
         "4af82068f4c089eb880b9cc5e171b74114c424e902b5019184de344217ce6ae3",
     ),
