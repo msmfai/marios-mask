@@ -49,6 +49,21 @@ EXPECTED_RECIPE_SHA256 = {
     "prerelease-30": "e41d8de7148ae8f7cb91c001606f08739dfb7e9181bb6aecacca619bbeb95bd0",
 }
 REVIEWED_MEDIA_SHA256 = {
+    "assets/readme/bridge.png": (
+        "4af82068f4c089eb880b9cc5e171b74114c424e902b5019184de344217ce6ae3",
+    ),
+    "assets/readme/features.png": (
+        "8312049a388b7ce9b746b611d6a118e39d8e5f69230af7cafa94098d9a5d421e",
+    ),
+    "assets/readme/king-bob-omb.png": (
+        "49f7fe5db4ed8be7bde70dde9f659d72e7aa88d6ea230f5d4d33782432c9dfba",
+    ),
+    "assets/readme/lulu.png": (
+        "18a55d4152be03b985bba32e3451d23f64ddeab992a57e607cb1fea50a4fb380",
+    ),
+    "assets/readme/marios-mask.png": (
+        "e9841c085424aaa5dfd14d8138dea473a797459224a59f47d6dfffcb40203492",
+    ),
     "site/readme-screenshots/link-lethal-lava-land.png": (
         "ae42f95a231a8baa4217418ed19c60104cd5d7cb56e3ccfbd49907da457b0f10",
     ),
