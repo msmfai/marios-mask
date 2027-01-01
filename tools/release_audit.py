@@ -63,6 +63,7 @@ REVIEWED_MEDIA_SHA256 = {
     ),
     "assets/readme/marios-mask.png": (
         "e9841c085424aaa5dfd14d8138dea473a797459224a59f47d6dfffcb40203492",
+        "dde612ffd8bd36a9d97f1c3b1c2a4016e613f88cc4f531035b22cf2d3619c33f",
     ),
     "site/readme-screenshots/link-lethal-lava-land.png": (
         "ae42f95a231a8baa4217418ed19c60104cd5d7cb56e3ccfbd49907da457b0f10",

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/readme/marios-mask.png" alt="Mario's Mask" width="720">
+  <img src="assets/readme/marios-mask.png" alt="Mario's Mask" width="100%">
 </p>
 
-## In a nutshell
+# In a nutshell
 
 <img src="assets/readme/bridge.png" alt="Link and the Happy Mask Salesman on the bridge with Mario lying beside them" width="720">
 
@@ -12,7 +12,7 @@ It's in prerelease right now. It works on console and you can beat both games in
 
 [**Build in your browser →**](https://msmfai.github.io/marios-mask/) · [**Download a builder**](https://github.com/msmfai/marios-mask/releases/latest "Standalone builders including MariosMaskBuilder-android.apk") · [**Report a bug**](https://github.com/msmfai/marios-mask/issues/new/choose)
 
-## Features
+# Features
 
 <img src="assets/readme/features.png" alt="Mario riding a turtle shell in Termina Field" width="720">
 
@@ -33,7 +33,7 @@ It's in prerelease right now. It works on console and you can beat both games in
 | <img src="assets/readme/king-bob-omb.png" alt="Link carrying King Bob-omb above his head on Bob-omb Battlefield" width="360"> | <img src="assets/readme/lulu.png" alt="Tatl tells Mario that Lulu is staring directly at his moustache" width="360"> |
 | :---: | :---: |
 
-## How to play
+# How to play
 
 You'll need your own legally obtained backups of all three Nintendo 64 cartridges.
 
@@ -45,7 +45,7 @@ You can use the [web patcher](https://msmfai.github.io/marios-mask/) or [downloa
 
 The web patcher shows the current version of the hack. If you'd rather wait for the finished game I'd suggest holding off for now, but you can still follow development on [YouTube](https://www.youtube.com/channel/UCJ1XQiHID4sUGwrqGPWtTlw)!
 
-## About the project
+# About the project
 
 [Augmented Nonsense on YouTube](https://www.youtube.com/channel/UCJ1XQiHID4sUGwrqGPWtTlw) · [Discord](https://discord.gg/sHNruGPJdw) · [Release notes](https://github.com/msmfai/marios-mask/releases) · [Report a bug](https://github.com/msmfai/marios-mask/issues/new/choose)
 
