@@ -25,7 +25,7 @@ class PageLintTests(unittest.TestCase):
         return f'<img src="{src}" alt="Gameplay screenshot" width="{width}">'
 
     def test_full_width_is_for_the_readme_logo_only(self):
-        logo = 'assets/readme/marios-mask.png'
+        logo = 'assets/readme/marios-mask-full.png'
         (self.root / logo).parent.mkdir(parents=True)
         self.png(logo, 1000, 1027)
         self.assertEqual(self.errors(self.image(logo, '100%')), [])
