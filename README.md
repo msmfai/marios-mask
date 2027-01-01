@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/marios-mask.png" alt="Mario's Mask" width="720">
+  <img src="assets/readme/marios-mask.png" alt="Mario's Mask" width="1440">
 </p>
 
 ## In a nutshell
