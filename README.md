@@ -28,7 +28,8 @@ It's in prerelease right now. It works on console and you can beat both games in
 - You can swap the music, the instruments or both between the two games
 - You can switch between the Majora's Mask and SM64 cameras
 - An experimental 30hz mode to match the games frame rates on real consoles. If you want to play Majora's Mask at native 30hz on actual hardware I guess you'll have to tolerate Mario ;)
-- The better half of a year put into the rom hack to squash bugs and make each characters world less frustrating for the other. Works on real consoles too!
+- All sorts of small tweaks to make each characters world less frustrating for the other.
+- Works on real consoles!
 
 | <img src="assets/readme/king-bob-omb.png" alt="Link carrying King Bob-omb above his head on Bob-omb Battlefield" width="360"> | <img src="assets/readme/lulu.png" alt="Tatl tells Mario that Lulu is staring directly at his moustache" width="360"> |
 | :---: | :---: |
